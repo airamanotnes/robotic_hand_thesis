@@ -1,0 +1,3016 @@
+{
+  "name": "test1",
+  "createdAt": "2026-07-21T15:27:53.852Z",
+  "frames": [
+    {
+      "time": 2888,
+      "hand": {
+        "thumb": 36,
+        "index": 2,
+        "middle": 12,
+        "ring": 57,
+        "pinky": 96
+      }
+    },
+    {
+      "time": 2941,
+      "hand": {
+        "thumb": 39,
+        "index": 7,
+        "middle": 17,
+        "ring": 59,
+        "pinky": 96
+      }
+    },
+    {
+      "time": 3001,
+      "hand": {
+        "thumb": 43,
+        "index": 13,
+        "middle": 22,
+        "ring": 62,
+        "pinky": 96
+      }
+    },
+    {
+      "time": 3066,
+      "hand": {
+        "thumb": 47,
+        "index": 19,
+        "middle": 28,
+        "ring": 65,
+        "pinky": 97
+      }
+    },
+    {
+      "time": 3120,
+      "hand": {
+        "thumb": 51,
+        "index": 25,
+        "middle": 33,
+        "ring": 67,
+        "pinky": 97
+      }
+    },
+    {
+      "time": 3175,
+      "hand": {
+        "thumb": 54,
+        "index": 30,
+        "middle": 37,
+        "ring": 69,
+        "pinky": 97
+      }
+    },
+    {
+      "time": 3234,
+      "hand": {
+        "thumb": 58,
+        "index": 36,
+        "middle": 43,
+        "ring": 72,
+        "pinky": 97
+      }
+    },
+    {
+      "time": 3301,
+      "hand": {
+        "thumb": 62,
+        "index": 43,
+        "middle": 48,
+        "ring": 75,
+        "pinky": 98
+      }
+    },
+    {
+      "time": 3363,
+      "hand": {
+        "thumb": 66,
+        "index": 49,
+        "middle": 54,
+        "ring": 77,
+        "pinky": 98
+      }
+    },
+    {
+      "time": 3418,
+      "hand": {
+        "thumb": 70,
+        "index": 54,
+        "middle": 59,
+        "ring": 80,
+        "pinky": 98
+      }
+    },
+    {
+      "time": 3472,
+      "hand": {
+        "thumb": 73,
+        "index": 59,
+        "middle": 63,
+        "ring": 82,
+        "pinky": 98
+      }
+    },
+    {
+      "time": 3535,
+      "hand": {
+        "thumb": 77,
+        "index": 66,
+        "middle": 69,
+        "ring": 85,
+        "pinky": 99
+      }
+    },
+    {
+      "time": 3596,
+      "hand": {
+        "thumb": 81,
+        "index": 71,
+        "middle": 74,
+        "ring": 87,
+        "pinky": 99
+      }
+    },
+    {
+      "time": 3651,
+      "hand": {
+        "thumb": 85,
+        "index": 77,
+        "middle": 79,
+        "ring": 90,
+        "pinky": 99
+      }
+    },
+    {
+      "time": 3718,
+      "hand": {
+        "thumb": 89,
+        "index": 83,
+        "middle": 85,
+        "ring": 93,
+        "pinky": 99
+      }
+    },
+    {
+      "time": 3782,
+      "hand": {
+        "thumb": 93,
+        "index": 90,
+        "middle": 91,
+        "ring": 95,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 3836,
+      "hand": {
+        "thumb": 97,
+        "index": 95,
+        "middle": 96,
+        "ring": 98,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 3892,
+      "hand": {
+        "thumb": 100,
+        "index": 100,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6020,
+      "hand": {
+        "thumb": 100,
+        "index": 100,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6075,
+      "hand": {
+        "thumb": 100,
+        "index": 95,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6134,
+      "hand": {
+        "thumb": 100,
+        "index": 89,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6200,
+      "hand": {
+        "thumb": 100,
+        "index": 82,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6263,
+      "hand": {
+        "thumb": 100,
+        "index": 76,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6319,
+      "hand": {
+        "thumb": 100,
+        "index": 70,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6384,
+      "hand": {
+        "thumb": 100,
+        "index": 64,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6451,
+      "hand": {
+        "thumb": 100,
+        "index": 57,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6514,
+      "hand": {
+        "thumb": 100,
+        "index": 51,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6568,
+      "hand": {
+        "thumb": 100,
+        "index": 45,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6624,
+      "hand": {
+        "thumb": 100,
+        "index": 40,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6685,
+      "hand": {
+        "thumb": 100,
+        "index": 34,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6741,
+      "hand": {
+        "thumb": 100,
+        "index": 28,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6801,
+      "hand": {
+        "thumb": 100,
+        "index": 22,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6855,
+      "hand": {
+        "thumb": 100,
+        "index": 17,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6917,
+      "hand": {
+        "thumb": 100,
+        "index": 10,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 6982,
+      "hand": {
+        "thumb": 100,
+        "index": 4,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 7036,
+      "hand": {
+        "thumb": 100,
+        "index": 0,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 8861,
+      "hand": {
+        "thumb": 100,
+        "index": 0,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 8916,
+      "hand": {
+        "thumb": 100,
+        "index": 5,
+        "middle": 95,
+        "ring": 95,
+        "pinky": 95
+      }
+    },
+    {
+      "time": 8976,
+      "hand": {
+        "thumb": 100,
+        "index": 12,
+        "middle": 89,
+        "ring": 89,
+        "pinky": 89
+      }
+    },
+    {
+      "time": 9034,
+      "hand": {
+        "thumb": 100,
+        "index": 17,
+        "middle": 83,
+        "ring": 83,
+        "pinky": 83
+      }
+    },
+    {
+      "time": 9087,
+      "hand": {
+        "thumb": 100,
+        "index": 23,
+        "middle": 77,
+        "ring": 77,
+        "pinky": 77
+      }
+    },
+    {
+      "time": 9147,
+      "hand": {
+        "thumb": 100,
+        "index": 29,
+        "middle": 71,
+        "ring": 71,
+        "pinky": 71
+      }
+    },
+    {
+      "time": 9201,
+      "hand": {
+        "thumb": 100,
+        "index": 34,
+        "middle": 66,
+        "ring": 66,
+        "pinky": 66
+      }
+    },
+    {
+      "time": 9257,
+      "hand": {
+        "thumb": 100,
+        "index": 40,
+        "middle": 60,
+        "ring": 60,
+        "pinky": 60
+      }
+    },
+    {
+      "time": 9318,
+      "hand": {
+        "thumb": 100,
+        "index": 46,
+        "middle": 54,
+        "ring": 54,
+        "pinky": 54
+      }
+    },
+    {
+      "time": 9381,
+      "hand": {
+        "thumb": 100,
+        "index": 52,
+        "middle": 48,
+        "ring": 48,
+        "pinky": 48
+      }
+    },
+    {
+      "time": 9444,
+      "hand": {
+        "thumb": 100,
+        "index": 58,
+        "middle": 42,
+        "ring": 42,
+        "pinky": 42
+      }
+    },
+    {
+      "time": 9501,
+      "hand": {
+        "thumb": 100,
+        "index": 64,
+        "middle": 36,
+        "ring": 36,
+        "pinky": 36
+      }
+    },
+    {
+      "time": 9567,
+      "hand": {
+        "thumb": 100,
+        "index": 71,
+        "middle": 30,
+        "ring": 30,
+        "pinky": 30
+      }
+    },
+    {
+      "time": 9631,
+      "hand": {
+        "thumb": 100,
+        "index": 77,
+        "middle": 23,
+        "ring": 23,
+        "pinky": 23
+      }
+    },
+    {
+      "time": 9693,
+      "hand": {
+        "thumb": 100,
+        "index": 83,
+        "middle": 17,
+        "ring": 17,
+        "pinky": 17
+      }
+    },
+    {
+      "time": 9751,
+      "hand": {
+        "thumb": 100,
+        "index": 89,
+        "middle": 11,
+        "ring": 11,
+        "pinky": 11
+      }
+    },
+    {
+      "time": 9818,
+      "hand": {
+        "thumb": 100,
+        "index": 96,
+        "middle": 4,
+        "ring": 4,
+        "pinky": 4
+      }
+    },
+    {
+      "time": 9878,
+      "hand": {
+        "thumb": 100,
+        "index": 100,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11489,
+      "hand": {
+        "thumb": 100,
+        "index": 100,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11544,
+      "hand": {
+        "thumb": 92,
+        "index": 92,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11601,
+      "hand": {
+        "thumb": 84,
+        "index": 84,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11667,
+      "hand": {
+        "thumb": 75,
+        "index": 75,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11730,
+      "hand": {
+        "thumb": 66,
+        "index": 66,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11783,
+      "hand": {
+        "thumb": 58,
+        "index": 58,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11840,
+      "hand": {
+        "thumb": 50,
+        "index": 50,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11901,
+      "hand": {
+        "thumb": 41,
+        "index": 41,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 11964,
+      "hand": {
+        "thumb": 32,
+        "index": 32,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12026,
+      "hand": {
+        "thumb": 23,
+        "index": 23,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12084,
+      "hand": {
+        "thumb": 15,
+        "index": 15,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12149,
+      "hand": {
+        "thumb": 6,
+        "index": 6,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12213,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12216,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12277,
+      "hand": {
+        "thumb": 2,
+        "index": 9,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12334,
+      "hand": {
+        "thumb": 3,
+        "index": 17,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12401,
+      "hand": {
+        "thumb": 5,
+        "index": 26,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12465,
+      "hand": {
+        "thumb": 7,
+        "index": 35,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12526,
+      "hand": {
+        "thumb": 9,
+        "index": 44,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12584,
+      "hand": {
+        "thumb": 11,
+        "index": 53,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12650,
+      "hand": {
+        "thumb": 12,
+        "index": 62,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12714,
+      "hand": {
+        "thumb": 14,
+        "index": 71,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12775,
+      "hand": {
+        "thumb": 16,
+        "index": 80,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12833,
+      "hand": {
+        "thumb": 18,
+        "index": 88,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12900,
+      "hand": {
+        "thumb": 20,
+        "index": 98,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12961,
+      "hand": {
+        "thumb": 20,
+        "index": 100,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 12964,
+      "hand": {
+        "thumb": 20,
+        "index": 100,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13024,
+      "hand": {
+        "thumb": 20,
+        "index": 91,
+        "middle": 9,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13084,
+      "hand": {
+        "thumb": 20,
+        "index": 83,
+        "middle": 17,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13149,
+      "hand": {
+        "thumb": 20,
+        "index": 74,
+        "middle": 26,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13211,
+      "hand": {
+        "thumb": 20,
+        "index": 65,
+        "middle": 35,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13267,
+      "hand": {
+        "thumb": 20,
+        "index": 57,
+        "middle": 43,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13334,
+      "hand": {
+        "thumb": 20,
+        "index": 47,
+        "middle": 53,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13398,
+      "hand": {
+        "thumb": 20,
+        "index": 38,
+        "middle": 62,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13460,
+      "hand": {
+        "thumb": 20,
+        "index": 29,
+        "middle": 71,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13518,
+      "hand": {
+        "thumb": 20,
+        "index": 21,
+        "middle": 79,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13571,
+      "hand": {
+        "thumb": 20,
+        "index": 13,
+        "middle": 87,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13634,
+      "hand": {
+        "thumb": 20,
+        "index": 4,
+        "middle": 96,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13696,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 100,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13701,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 100,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13759,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 92,
+        "ring": 8,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13818,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 83,
+        "ring": 17,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13884,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 74,
+        "ring": 26,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 13945,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 65,
+        "ring": 35,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14000,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 57,
+        "ring": 43,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14067,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 48,
+        "ring": 52,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14130,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 39,
+        "ring": 61,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14192,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 30,
+        "ring": 70,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14250,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 22,
+        "ring": 78,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14317,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 12,
+        "ring": 88,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14376,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 4,
+        "ring": 96,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14433,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 100,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14436,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 100,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 14500,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 91,
+        "pinky": 9
+      }
+    },
+    {
+      "time": 14563,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 82,
+        "pinky": 18
+      }
+    },
+    {
+      "time": 14617,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 74,
+        "pinky": 26
+      }
+    },
+    {
+      "time": 14674,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 66,
+        "pinky": 34
+      }
+    },
+    {
+      "time": 14733,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 58,
+        "pinky": 42
+      }
+    },
+    {
+      "time": 14798,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 48,
+        "pinky": 52
+      }
+    },
+    {
+      "time": 14861,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 39,
+        "pinky": 61
+      }
+    },
+    {
+      "time": 14917,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 31,
+        "pinky": 69
+      }
+    },
+    {
+      "time": 14983,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 22,
+        "pinky": 78
+      }
+    },
+    {
+      "time": 15047,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 13,
+        "pinky": 87
+      }
+    },
+    {
+      "time": 15109,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 4,
+        "pinky": 96
+      }
+    },
+    {
+      "time": 15166,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 15169,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 15233,
+      "hand": {
+        "thumb": 18,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 91
+      }
+    },
+    {
+      "time": 15296,
+      "hand": {
+        "thumb": 16,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 82
+      }
+    },
+    {
+      "time": 15350,
+      "hand": {
+        "thumb": 15,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 74
+      }
+    },
+    {
+      "time": 15404,
+      "hand": {
+        "thumb": 13,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 66
+      }
+    },
+    {
+      "time": 15466,
+      "hand": {
+        "thumb": 12,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 58
+      }
+    },
+    {
+      "time": 15530,
+      "hand": {
+        "thumb": 10,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 48
+      }
+    },
+    {
+      "time": 15592,
+      "hand": {
+        "thumb": 8,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 40
+      }
+    },
+    {
+      "time": 15649,
+      "hand": {
+        "thumb": 6,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 31
+      }
+    },
+    {
+      "time": 15716,
+      "hand": {
+        "thumb": 4,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 22
+      }
+    },
+    {
+      "time": 15780,
+      "hand": {
+        "thumb": 3,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 13
+      }
+    },
+    {
+      "time": 15834,
+      "hand": {
+        "thumb": 1,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 5
+      }
+    },
+    {
+      "time": 15888,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17468,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17523,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17585,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17647,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17710,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17765,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17820,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17881,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 17935,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18004,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18059,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18115,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18176,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18179,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18239,
+      "hand": {
+        "thumb": 2,
+        "index": 9,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18300,
+      "hand": {
+        "thumb": 3,
+        "index": 17,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18363,
+      "hand": {
+        "thumb": 5,
+        "index": 26,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18418,
+      "hand": {
+        "thumb": 7,
+        "index": 34,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18472,
+      "hand": {
+        "thumb": 8,
+        "index": 42,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18533,
+      "hand": {
+        "thumb": 10,
+        "index": 51,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18597,
+      "hand": {
+        "thumb": 12,
+        "index": 60,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18651,
+      "hand": {
+        "thumb": 13,
+        "index": 67,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18707,
+      "hand": {
+        "thumb": 15,
+        "index": 75,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18767,
+      "hand": {
+        "thumb": 17,
+        "index": 84,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18830,
+      "hand": {
+        "thumb": 19,
+        "index": 93,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18884,
+      "hand": {
+        "thumb": 20,
+        "index": 100,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18887,
+      "hand": {
+        "thumb": 20,
+        "index": 100,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 18950,
+      "hand": {
+        "thumb": 20,
+        "index": 91,
+        "middle": 9,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19017,
+      "hand": {
+        "thumb": 20,
+        "index": 81,
+        "middle": 19,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19079,
+      "hand": {
+        "thumb": 20,
+        "index": 73,
+        "middle": 27,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19134,
+      "hand": {
+        "thumb": 20,
+        "index": 65,
+        "middle": 35,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19187,
+      "hand": {
+        "thumb": 20,
+        "index": 57,
+        "middle": 43,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19250,
+      "hand": {
+        "thumb": 20,
+        "index": 48,
+        "middle": 52,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19311,
+      "hand": {
+        "thumb": 20,
+        "index": 39,
+        "middle": 61,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19367,
+      "hand": {
+        "thumb": 20,
+        "index": 31,
+        "middle": 69,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19433,
+      "hand": {
+        "thumb": 20,
+        "index": 22,
+        "middle": 78,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19497,
+      "hand": {
+        "thumb": 20,
+        "index": 13,
+        "middle": 87,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19551,
+      "hand": {
+        "thumb": 20,
+        "index": 5,
+        "middle": 95,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19606,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 100,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19609,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 100,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19666,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 92,
+        "ring": 8,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19733,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 82,
+        "ring": 18,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19795,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 73,
+        "ring": 27,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19850,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 66,
+        "ring": 34,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19905,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 58,
+        "ring": 42,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 19966,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 49,
+        "ring": 51,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20031,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 40,
+        "ring": 60,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20085,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 32,
+        "ring": 68,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20140,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 24,
+        "ring": 76,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20200,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 16,
+        "ring": 84,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20265,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 6,
+        "ring": 94,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20318,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 100,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20321,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 100,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 20383,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 91,
+        "pinky": 9
+      }
+    },
+    {
+      "time": 20447,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 82,
+        "pinky": 18
+      }
+    },
+    {
+      "time": 20502,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 74,
+        "pinky": 26
+      }
+    },
+    {
+      "time": 20557,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 66,
+        "pinky": 34
+      }
+    },
+    {
+      "time": 20617,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 58,
+        "pinky": 42
+      }
+    },
+    {
+      "time": 20682,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 49,
+        "pinky": 51
+      }
+    },
+    {
+      "time": 20744,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 40,
+        "pinky": 60
+      }
+    },
+    {
+      "time": 20799,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 32,
+        "pinky": 68
+      }
+    },
+    {
+      "time": 20867,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 22,
+        "pinky": 78
+      }
+    },
+    {
+      "time": 20932,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 13,
+        "pinky": 87
+      }
+    },
+    {
+      "time": 20994,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 4,
+        "pinky": 96
+      }
+    },
+    {
+      "time": 21049,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 21053,
+      "hand": {
+        "thumb": 20,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 21116,
+      "hand": {
+        "thumb": 18,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 91
+      }
+    },
+    {
+      "time": 21179,
+      "hand": {
+        "thumb": 16,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 82
+      }
+    },
+    {
+      "time": 21233,
+      "hand": {
+        "thumb": 15,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 74
+      }
+    },
+    {
+      "time": 21288,
+      "hand": {
+        "thumb": 13,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 66
+      }
+    },
+    {
+      "time": 21349,
+      "hand": {
+        "thumb": 12,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 58
+      }
+    },
+    {
+      "time": 21412,
+      "hand": {
+        "thumb": 10,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 49
+      }
+    },
+    {
+      "time": 21467,
+      "hand": {
+        "thumb": 8,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 41
+      }
+    },
+    {
+      "time": 21521,
+      "hand": {
+        "thumb": 7,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 33
+      }
+    },
+    {
+      "time": 21584,
+      "hand": {
+        "thumb": 5,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 24
+      }
+    },
+    {
+      "time": 21645,
+      "hand": {
+        "thumb": 3,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 15
+      }
+    },
+    {
+      "time": 21700,
+      "hand": {
+        "thumb": 2,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 8
+      }
+    },
+    {
+      "time": 21767,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22464,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22518,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22582,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22644,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22705,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22760,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22814,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22876,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 22939,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23001,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23055,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23124,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23185,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23249,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23312,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23315,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 23374,
+      "hand": {
+        "thumb": 4,
+        "index": 5,
+        "middle": 5,
+        "ring": 5,
+        "pinky": 5
+      }
+    },
+    {
+      "time": 23433,
+      "hand": {
+        "thumb": 8,
+        "index": 10,
+        "middle": 10,
+        "ring": 10,
+        "pinky": 10
+      }
+    },
+    {
+      "time": 23498,
+      "hand": {
+        "thumb": 12,
+        "index": 15,
+        "middle": 15,
+        "ring": 15,
+        "pinky": 15
+      }
+    },
+    {
+      "time": 23559,
+      "hand": {
+        "thumb": 16,
+        "index": 20,
+        "middle": 20,
+        "ring": 20,
+        "pinky": 20
+      }
+    },
+    {
+      "time": 23617,
+      "hand": {
+        "thumb": 20,
+        "index": 25,
+        "middle": 25,
+        "ring": 25,
+        "pinky": 25
+      }
+    },
+    {
+      "time": 23683,
+      "hand": {
+        "thumb": 25,
+        "index": 31,
+        "middle": 31,
+        "ring": 31,
+        "pinky": 31
+      }
+    },
+    {
+      "time": 23748,
+      "hand": {
+        "thumb": 29,
+        "index": 36,
+        "middle": 36,
+        "ring": 36,
+        "pinky": 36
+      }
+    },
+    {
+      "time": 23809,
+      "hand": {
+        "thumb": 33,
+        "index": 41,
+        "middle": 41,
+        "ring": 41,
+        "pinky": 41
+      }
+    },
+    {
+      "time": 23867,
+      "hand": {
+        "thumb": 37,
+        "index": 46,
+        "middle": 46,
+        "ring": 46,
+        "pinky": 46
+      }
+    },
+    {
+      "time": 23933,
+      "hand": {
+        "thumb": 41,
+        "index": 52,
+        "middle": 52,
+        "ring": 52,
+        "pinky": 52
+      }
+    },
+    {
+      "time": 23997,
+      "hand": {
+        "thumb": 45,
+        "index": 57,
+        "middle": 57,
+        "ring": 57,
+        "pinky": 57
+      }
+    },
+    {
+      "time": 24061,
+      "hand": {
+        "thumb": 50,
+        "index": 62,
+        "middle": 62,
+        "ring": 62,
+        "pinky": 62
+      }
+    },
+    {
+      "time": 24116,
+      "hand": {
+        "thumb": 53,
+        "index": 67,
+        "middle": 67,
+        "ring": 67,
+        "pinky": 67
+      }
+    },
+    {
+      "time": 24170,
+      "hand": {
+        "thumb": 57,
+        "index": 71,
+        "middle": 71,
+        "ring": 71,
+        "pinky": 71
+      }
+    },
+    {
+      "time": 24234,
+      "hand": {
+        "thumb": 61,
+        "index": 77,
+        "middle": 77,
+        "ring": 77,
+        "pinky": 77
+      }
+    },
+    {
+      "time": 24288,
+      "hand": {
+        "thumb": 65,
+        "index": 81,
+        "middle": 81,
+        "ring": 81,
+        "pinky": 81
+      }
+    },
+    {
+      "time": 24350,
+      "hand": {
+        "thumb": 69,
+        "index": 86,
+        "middle": 86,
+        "ring": 86,
+        "pinky": 86
+      }
+    },
+    {
+      "time": 24417,
+      "hand": {
+        "thumb": 73,
+        "index": 92,
+        "middle": 92,
+        "ring": 92,
+        "pinky": 92
+      }
+    },
+    {
+      "time": 24480,
+      "hand": {
+        "thumb": 78,
+        "index": 97,
+        "middle": 97,
+        "ring": 97,
+        "pinky": 97
+      }
+    },
+    {
+      "time": 24534,
+      "hand": {
+        "thumb": 80,
+        "index": 100,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 24538,
+      "hand": {
+        "thumb": 80,
+        "index": 100,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 24600,
+      "hand": {
+        "thumb": 75,
+        "index": 94,
+        "middle": 94,
+        "ring": 94,
+        "pinky": 94
+      }
+    },
+    {
+      "time": 24665,
+      "hand": {
+        "thumb": 70,
+        "index": 87,
+        "middle": 87,
+        "ring": 87,
+        "pinky": 87
+      }
+    },
+    {
+      "time": 24719,
+      "hand": {
+        "thumb": 66,
+        "index": 82,
+        "middle": 82,
+        "ring": 82,
+        "pinky": 82
+      }
+    },
+    {
+      "time": 24774,
+      "hand": {
+        "thumb": 61,
+        "index": 76,
+        "middle": 76,
+        "ring": 76,
+        "pinky": 76
+      }
+    },
+    {
+      "time": 24833,
+      "hand": {
+        "thumb": 56,
+        "index": 71,
+        "middle": 71,
+        "ring": 71,
+        "pinky": 71
+      }
+    },
+    {
+      "time": 24897,
+      "hand": {
+        "thumb": 51,
+        "index": 64,
+        "middle": 64,
+        "ring": 64,
+        "pinky": 64
+      }
+    },
+    {
+      "time": 24958,
+      "hand": {
+        "thumb": 46,
+        "index": 58,
+        "middle": 58,
+        "ring": 58,
+        "pinky": 58
+      }
+    },
+    {
+      "time": 25017,
+      "hand": {
+        "thumb": 42,
+        "index": 52,
+        "middle": 52,
+        "ring": 52,
+        "pinky": 52
+      }
+    },
+    {
+      "time": 25082,
+      "hand": {
+        "thumb": 37,
+        "index": 46,
+        "middle": 46,
+        "ring": 46,
+        "pinky": 46
+      }
+    },
+    {
+      "time": 25144,
+      "hand": {
+        "thumb": 32,
+        "index": 39,
+        "middle": 39,
+        "ring": 39,
+        "pinky": 39
+      }
+    },
+    {
+      "time": 25200,
+      "hand": {
+        "thumb": 27,
+        "index": 34,
+        "middle": 34,
+        "ring": 34,
+        "pinky": 34
+      }
+    },
+    {
+      "time": 25266,
+      "hand": {
+        "thumb": 22,
+        "index": 27,
+        "middle": 27,
+        "ring": 27,
+        "pinky": 27
+      }
+    },
+    {
+      "time": 25331,
+      "hand": {
+        "thumb": 17,
+        "index": 21,
+        "middle": 21,
+        "ring": 21,
+        "pinky": 21
+      }
+    },
+    {
+      "time": 25393,
+      "hand": {
+        "thumb": 12,
+        "index": 15,
+        "middle": 15,
+        "ring": 15,
+        "pinky": 15
+      }
+    },
+    {
+      "time": 25450,
+      "hand": {
+        "thumb": 7,
+        "index": 9,
+        "middle": 9,
+        "ring": 9,
+        "pinky": 9
+      }
+    },
+    {
+      "time": 25516,
+      "hand": {
+        "thumb": 2,
+        "index": 2,
+        "middle": 2,
+        "ring": 2,
+        "pinky": 2
+      }
+    },
+    {
+      "time": 25580,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 27591,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0
+      }
+    },
+    {
+      "time": 27645,
+      "hand": {
+        "thumb": 5,
+        "index": 5,
+        "middle": 5,
+        "ring": 5,
+        "pinky": 5
+      }
+    },
+    {
+      "time": 27700,
+      "hand": {
+        "thumb": 11,
+        "index": 11,
+        "middle": 11,
+        "ring": 11,
+        "pinky": 11
+      }
+    },
+    {
+      "time": 27756,
+      "hand": {
+        "thumb": 17,
+        "index": 17,
+        "middle": 17,
+        "ring": 17,
+        "pinky": 17
+      }
+    },
+    {
+      "time": 27817,
+      "hand": {
+        "thumb": 23,
+        "index": 23,
+        "middle": 23,
+        "ring": 23,
+        "pinky": 23
+      }
+    },
+    {
+      "time": 27881,
+      "hand": {
+        "thumb": 29,
+        "index": 29,
+        "middle": 29,
+        "ring": 29,
+        "pinky": 29
+      }
+    },
+    {
+      "time": 27943,
+      "hand": {
+        "thumb": 35,
+        "index": 35,
+        "middle": 35,
+        "ring": 35,
+        "pinky": 35
+      }
+    },
+    {
+      "time": 28000,
+      "hand": {
+        "thumb": 41,
+        "index": 41,
+        "middle": 41,
+        "ring": 41,
+        "pinky": 41
+      }
+    },
+    {
+      "time": 28066,
+      "hand": {
+        "thumb": 48,
+        "index": 48,
+        "middle": 48,
+        "ring": 48,
+        "pinky": 48
+      }
+    },
+    {
+      "time": 28128,
+      "hand": {
+        "thumb": 54,
+        "index": 54,
+        "middle": 54,
+        "ring": 54,
+        "pinky": 54
+      }
+    },
+    {
+      "time": 28183,
+      "hand": {
+        "thumb": 59,
+        "index": 59,
+        "middle": 59,
+        "ring": 59,
+        "pinky": 59
+      }
+    },
+    {
+      "time": 28237,
+      "hand": {
+        "thumb": 65,
+        "index": 65,
+        "middle": 65,
+        "ring": 65,
+        "pinky": 65
+      }
+    },
+    {
+      "time": 28300,
+      "hand": {
+        "thumb": 71,
+        "index": 71,
+        "middle": 71,
+        "ring": 71,
+        "pinky": 71
+      }
+    },
+    {
+      "time": 28362,
+      "hand": {
+        "thumb": 77,
+        "index": 77,
+        "middle": 77,
+        "ring": 77,
+        "pinky": 77
+      }
+    },
+    {
+      "time": 28416,
+      "hand": {
+        "thumb": 83,
+        "index": 83,
+        "middle": 83,
+        "ring": 83,
+        "pinky": 83
+      }
+    },
+    {
+      "time": 28472,
+      "hand": {
+        "thumb": 88,
+        "index": 88,
+        "middle": 88,
+        "ring": 88,
+        "pinky": 88
+      }
+    },
+    {
+      "time": 28533,
+      "hand": {
+        "thumb": 94,
+        "index": 94,
+        "middle": 94,
+        "ring": 94,
+        "pinky": 94
+      }
+    },
+    {
+      "time": 28598,
+      "hand": {
+        "thumb": 100,
+        "index": 100,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32139,
+      "hand": {
+        "thumb": 100,
+        "index": 100,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32192,
+      "hand": {
+        "thumb": 100,
+        "index": 95,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32249,
+      "hand": {
+        "thumb": 100,
+        "index": 89,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32303,
+      "hand": {
+        "thumb": 100,
+        "index": 84,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32357,
+      "hand": {
+        "thumb": 100,
+        "index": 78,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32411,
+      "hand": {
+        "thumb": 100,
+        "index": 73,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32466,
+      "hand": {
+        "thumb": 100,
+        "index": 67,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32521,
+      "hand": {
+        "thumb": 100,
+        "index": 62,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32576,
+      "hand": {
+        "thumb": 100,
+        "index": 56,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32630,
+      "hand": {
+        "thumb": 100,
+        "index": 51,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32688,
+      "hand": {
+        "thumb": 100,
+        "index": 45,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32749,
+      "hand": {
+        "thumb": 100,
+        "index": 39,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32803,
+      "hand": {
+        "thumb": 100,
+        "index": 34,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32866,
+      "hand": {
+        "thumb": 100,
+        "index": 27,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32927,
+      "hand": {
+        "thumb": 100,
+        "index": 21,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 32983,
+      "hand": {
+        "thumb": 100,
+        "index": 16,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 33049,
+      "hand": {
+        "thumb": 100,
+        "index": 9,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 33113,
+      "hand": {
+        "thumb": 100,
+        "index": 3,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    },
+    {
+      "time": 33175,
+      "hand": {
+        "thumb": 100,
+        "index": 0,
+        "middle": 100,
+        "ring": 100,
+        "pinky": 100
+      }
+    }
+  ]
+}

@@ -1,0 +1,1403 @@
+{
+  "name": "miou",
+  "createdAt": "2026-10-08T11:11:32.538Z",
+  "frames": [
+    {
+      "time": 1,
+      "hand": {
+        "thumb": 0,
+        "index": 0,
+        "middle": 0,
+        "ring": 0,
+        "pinky": 0,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1228,
+      "hand": {
+        "thumb": 23,
+        "index": 11,
+        "middle": 13,
+        "ring": 12,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1283,
+      "hand": {
+        "thumb": 21,
+        "index": 10,
+        "middle": 15,
+        "ring": 12,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1338,
+      "hand": {
+        "thumb": 17,
+        "index": 8,
+        "middle": 13,
+        "ring": 14,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1393,
+      "hand": {
+        "thumb": 13,
+        "index": 10,
+        "middle": 14,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1451,
+      "hand": {
+        "thumb": 10,
+        "index": 12,
+        "middle": 15,
+        "ring": 16,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1507,
+      "hand": {
+        "thumb": 10,
+        "index": 13,
+        "middle": 14,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1564,
+      "hand": {
+        "thumb": 7,
+        "index": 14,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1626,
+      "hand": {
+        "thumb": 7,
+        "index": 14,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1682,
+      "hand": {
+        "thumb": 7,
+        "index": 13,
+        "middle": 14,
+        "ring": 15,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1745,
+      "hand": {
+        "thumb": 8,
+        "index": 12,
+        "middle": 14,
+        "ring": 15,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1790,
+      "hand": {
+        "thumb": 11,
+        "index": 9,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1849,
+      "hand": {
+        "thumb": 13,
+        "index": 17,
+        "middle": 11,
+        "ring": 13,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1906,
+      "hand": {
+        "thumb": 17,
+        "index": 41,
+        "middle": 13,
+        "ring": 11,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 1959,
+      "hand": {
+        "thumb": 18,
+        "index": 48,
+        "middle": 15,
+        "ring": 10,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2018,
+      "hand": {
+        "thumb": 17,
+        "index": 50,
+        "middle": 15,
+        "ring": 11,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2074,
+      "hand": {
+        "thumb": 18,
+        "index": 53,
+        "middle": 15,
+        "ring": 11,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2128,
+      "hand": {
+        "thumb": 18,
+        "index": 53,
+        "middle": 14,
+        "ring": 12,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2182,
+      "hand": {
+        "thumb": 18,
+        "index": 53,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2238,
+      "hand": {
+        "thumb": 19,
+        "index": 53,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2294,
+      "hand": {
+        "thumb": 19,
+        "index": 53,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2345,
+      "hand": {
+        "thumb": 20,
+        "index": 53,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2397,
+      "hand": {
+        "thumb": 21,
+        "index": 53,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2452,
+      "hand": {
+        "thumb": 21,
+        "index": 53,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2507,
+      "hand": {
+        "thumb": 21,
+        "index": 52,
+        "middle": 13,
+        "ring": 13,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2563,
+      "hand": {
+        "thumb": 18,
+        "index": 38,
+        "middle": 13,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2618,
+      "hand": {
+        "thumb": 16,
+        "index": 8,
+        "middle": 12,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2680,
+      "hand": {
+        "thumb": 14,
+        "index": 6,
+        "middle": 12,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2735,
+      "hand": {
+        "thumb": 13,
+        "index": 9,
+        "middle": 13,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2795,
+      "hand": {
+        "thumb": 13,
+        "index": 10,
+        "middle": 13,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2848,
+      "hand": {
+        "thumb": 13,
+        "index": 10,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2903,
+      "hand": {
+        "thumb": 13,
+        "index": 11,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 2958,
+      "hand": {
+        "thumb": 13,
+        "index": 11,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3012,
+      "hand": {
+        "thumb": 13,
+        "index": 10,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3068,
+      "hand": {
+        "thumb": 13,
+        "index": 10,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3123,
+      "hand": {
+        "thumb": 13,
+        "index": 9,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3180,
+      "hand": {
+        "thumb": 13,
+        "index": 7,
+        "middle": 13,
+        "ring": 14,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3232,
+      "hand": {
+        "thumb": 13,
+        "index": 7,
+        "middle": 13,
+        "ring": 14,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3288,
+      "hand": {
+        "thumb": 15,
+        "index": 15,
+        "middle": 12,
+        "ring": 13,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3344,
+      "hand": {
+        "thumb": 20,
+        "index": 47,
+        "middle": 14,
+        "ring": 11,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3399,
+      "hand": {
+        "thumb": 18,
+        "index": 50,
+        "middle": 17,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3452,
+      "hand": {
+        "thumb": 18,
+        "index": 50,
+        "middle": 18,
+        "ring": 11,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3506,
+      "hand": {
+        "thumb": 17,
+        "index": 51,
+        "middle": 17,
+        "ring": 11,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3558,
+      "hand": {
+        "thumb": 17,
+        "index": 52,
+        "middle": 16,
+        "ring": 11,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3611,
+      "hand": {
+        "thumb": 17,
+        "index": 52,
+        "middle": 16,
+        "ring": 11,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3666,
+      "hand": {
+        "thumb": 17,
+        "index": 52,
+        "middle": 15,
+        "ring": 11,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3715,
+      "hand": {
+        "thumb": 17,
+        "index": 52,
+        "middle": 15,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3774,
+      "hand": {
+        "thumb": 18,
+        "index": 52,
+        "middle": 15,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3825,
+      "hand": {
+        "thumb": 18,
+        "index": 52,
+        "middle": 15,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3883,
+      "hand": {
+        "thumb": 18,
+        "index": 52,
+        "middle": 14,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3940,
+      "hand": {
+        "thumb": 18,
+        "index": 52,
+        "middle": 14,
+        "ring": 12,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 3993,
+      "hand": {
+        "thumb": 19,
+        "index": 52,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4048,
+      "hand": {
+        "thumb": 19,
+        "index": 51,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4105,
+      "hand": {
+        "thumb": 19,
+        "index": 51,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4160,
+      "hand": {
+        "thumb": 22,
+        "index": 52,
+        "middle": 14,
+        "ring": 12,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4215,
+      "hand": {
+        "thumb": 23,
+        "index": 49,
+        "middle": 14,
+        "ring": 12,
+        "pinky": 24,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4272,
+      "hand": {
+        "thumb": 17,
+        "index": 20,
+        "middle": 11,
+        "ring": 11,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4327,
+      "hand": {
+        "thumb": 15,
+        "index": 6,
+        "middle": 11,
+        "ring": 14,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4384,
+      "hand": {
+        "thumb": 14,
+        "index": 7,
+        "middle": 12,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4439,
+      "hand": {
+        "thumb": 14,
+        "index": 8,
+        "middle": 12,
+        "ring": 16,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4494,
+      "hand": {
+        "thumb": 14,
+        "index": 9,
+        "middle": 12,
+        "ring": 16,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4545,
+      "hand": {
+        "thumb": 14,
+        "index": 10,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4599,
+      "hand": {
+        "thumb": 14,
+        "index": 10,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4651,
+      "hand": {
+        "thumb": 14,
+        "index": 10,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4705,
+      "hand": {
+        "thumb": 13,
+        "index": 11,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4756,
+      "hand": {
+        "thumb": 13,
+        "index": 11,
+        "middle": 13,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4806,
+      "hand": {
+        "thumb": 11,
+        "index": 11,
+        "middle": 12,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4861,
+      "hand": {
+        "thumb": 10,
+        "index": 10,
+        "middle": 12,
+        "ring": 14,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4913,
+      "hand": {
+        "thumb": 11,
+        "index": 8,
+        "middle": 10,
+        "ring": 11,
+        "pinky": 19,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 4967,
+      "hand": {
+        "thumb": 23,
+        "index": 28,
+        "middle": 31,
+        "ring": 23,
+        "pinky": 25,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5017,
+      "hand": {
+        "thumb": 39,
+        "index": 57,
+        "middle": 65,
+        "ring": 64,
+        "pinky": 66,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5071,
+      "hand": {
+        "thumb": 49,
+        "index": 67,
+        "middle": 76,
+        "ring": 78,
+        "pinky": 79,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5126,
+      "hand": {
+        "thumb": 45,
+        "index": 70,
+        "middle": 79,
+        "ring": 83,
+        "pinky": 83,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5179,
+      "hand": {
+        "thumb": 40,
+        "index": 72,
+        "middle": 83,
+        "ring": 85,
+        "pinky": 84,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5233,
+      "hand": {
+        "thumb": 37,
+        "index": 75,
+        "middle": 86,
+        "ring": 87,
+        "pinky": 85,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5287,
+      "hand": {
+        "thumb": 36,
+        "index": 76,
+        "middle": 88,
+        "ring": 88,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5343,
+      "hand": {
+        "thumb": 35,
+        "index": 77,
+        "middle": 89,
+        "ring": 89,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5397,
+      "hand": {
+        "thumb": 34,
+        "index": 77,
+        "middle": 89,
+        "ring": 89,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5451,
+      "hand": {
+        "thumb": 34,
+        "index": 78,
+        "middle": 89,
+        "ring": 89,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5506,
+      "hand": {
+        "thumb": 35,
+        "index": 78,
+        "middle": 89,
+        "ring": 90,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5559,
+      "hand": {
+        "thumb": 36,
+        "index": 78,
+        "middle": 89,
+        "ring": 90,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5616,
+      "hand": {
+        "thumb": 36,
+        "index": 78,
+        "middle": 89,
+        "ring": 90,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5672,
+      "hand": {
+        "thumb": 35,
+        "index": 78,
+        "middle": 89,
+        "ring": 90,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5727,
+      "hand": {
+        "thumb": 35,
+        "index": 78,
+        "middle": 88,
+        "ring": 89,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5782,
+      "hand": {
+        "thumb": 35,
+        "index": 78,
+        "middle": 87,
+        "ring": 88,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5838,
+      "hand": {
+        "thumb": 39,
+        "index": 79,
+        "middle": 87,
+        "ring": 87,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5894,
+      "hand": {
+        "thumb": 40,
+        "index": 72,
+        "middle": 81,
+        "ring": 83,
+        "pinky": 84,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 5950,
+      "hand": {
+        "thumb": 32,
+        "index": 34,
+        "middle": 30,
+        "ring": 25,
+        "pinky": 42,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6004,
+      "hand": {
+        "thumb": 14,
+        "index": 11,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6058,
+      "hand": {
+        "thumb": 10,
+        "index": 9,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6113,
+      "hand": {
+        "thumb": 9,
+        "index": 9,
+        "middle": 14,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6165,
+      "hand": {
+        "thumb": 9,
+        "index": 10,
+        "middle": 15,
+        "ring": 15,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6221,
+      "hand": {
+        "thumb": 9,
+        "index": 10,
+        "middle": 15,
+        "ring": 15,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6276,
+      "hand": {
+        "thumb": 9,
+        "index": 10,
+        "middle": 15,
+        "ring": 15,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6335,
+      "hand": {
+        "thumb": 10,
+        "index": 10,
+        "middle": 15,
+        "ring": 14,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6388,
+      "hand": {
+        "thumb": 10,
+        "index": 10,
+        "middle": 15,
+        "ring": 14,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6443,
+      "hand": {
+        "thumb": 9,
+        "index": 10,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6496,
+      "hand": {
+        "thumb": 8,
+        "index": 10,
+        "middle": 13,
+        "ring": 12,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6551,
+      "hand": {
+        "thumb": 9,
+        "index": 11,
+        "middle": 10,
+        "ring": 10,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6606,
+      "hand": {
+        "thumb": 12,
+        "index": 13,
+        "middle": 12,
+        "ring": 16,
+        "pinky": 27,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6660,
+      "hand": {
+        "thumb": 14,
+        "index": 22,
+        "middle": 33,
+        "ring": 43,
+        "pinky": 56,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6716,
+      "hand": {
+        "thumb": 16,
+        "index": 18,
+        "middle": 43,
+        "ring": 65,
+        "pinky": 71,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6769,
+      "hand": {
+        "thumb": 12,
+        "index": 38,
+        "middle": 57,
+        "ring": 77,
+        "pinky": 77,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6824,
+      "hand": {
+        "thumb": 15,
+        "index": 55,
+        "middle": 72,
+        "ring": 84,
+        "pinky": 82,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6876,
+      "hand": {
+        "thumb": 17,
+        "index": 66,
+        "middle": 78,
+        "ring": 88,
+        "pinky": 85,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6933,
+      "hand": {
+        "thumb": 19,
+        "index": 70,
+        "middle": 81,
+        "ring": 88,
+        "pinky": 86,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 6985,
+      "hand": {
+        "thumb": 21,
+        "index": 72,
+        "middle": 83,
+        "ring": 88,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7044,
+      "hand": {
+        "thumb": 24,
+        "index": 72,
+        "middle": 83,
+        "ring": 88,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7100,
+      "hand": {
+        "thumb": 24,
+        "index": 73,
+        "middle": 84,
+        "ring": 87,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7154,
+      "hand": {
+        "thumb": 24,
+        "index": 73,
+        "middle": 84,
+        "ring": 87,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7210,
+      "hand": {
+        "thumb": 24,
+        "index": 73,
+        "middle": 84,
+        "ring": 87,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7271,
+      "hand": {
+        "thumb": 26,
+        "index": 74,
+        "middle": 84,
+        "ring": 85,
+        "pinky": 87,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7329,
+      "hand": {
+        "thumb": 28,
+        "index": 62,
+        "middle": 73,
+        "ring": 78,
+        "pinky": 83,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7389,
+      "hand": {
+        "thumb": 26,
+        "index": 28,
+        "middle": 29,
+        "ring": 29,
+        "pinky": 51,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7443,
+      "hand": {
+        "thumb": 21,
+        "index": 13,
+        "middle": 13,
+        "ring": 13,
+        "pinky": 19,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7498,
+      "hand": {
+        "thumb": 14,
+        "index": 9,
+        "middle": 12,
+        "ring": 12,
+        "pinky": 18,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7554,
+      "hand": {
+        "thumb": 12,
+        "index": 8,
+        "middle": 13,
+        "ring": 13,
+        "pinky": 19,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7609,
+      "hand": {
+        "thumb": 12,
+        "index": 7,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 20,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7666,
+      "hand": {
+        "thumb": 12,
+        "index": 7,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 20,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7720,
+      "hand": {
+        "thumb": 12,
+        "index": 6,
+        "middle": 14,
+        "ring": 13,
+        "pinky": 21,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7773,
+      "hand": {
+        "thumb": 12,
+        "index": 8,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7827,
+      "hand": {
+        "thumb": 16,
+        "index": 10,
+        "middle": 13,
+        "ring": 13,
+        "pinky": 23,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7879,
+      "hand": {
+        "thumb": 17,
+        "index": 12,
+        "middle": 14,
+        "ring": 14,
+        "pinky": 22,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7937,
+      "hand": {
+        "thumb": 22,
+        "index": 16,
+        "middle": 14,
+        "ring": 11,
+        "pinky": 19,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 7989,
+      "hand": {
+        "thumb": 27,
+        "index": 20,
+        "middle": 15,
+        "ring": 10,
+        "pinky": 19,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 8045,
+      "hand": {
+        "thumb": 30,
+        "index": 15,
+        "middle": 7,
+        "ring": 9,
+        "pinky": 15,
+        "wrist": 90
+      }
+    },
+    {
+      "time": 8100,
+      "hand": {
+        "thumb": 30,
+        "index": 14,
+        "middle": 9,
+        "ring": 13,
+        "pinky": 14,
+        "wrist": 90
+      }
+    }
+  ]
+}

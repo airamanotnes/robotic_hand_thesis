@@ -1,0 +1,22 @@
+# Installed Node dependencies
+node_modules/
+
+# Generated build files
+build/
+out/
+.vs/
+*.obj
+*.pdb
+*.ilk
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Windows files
+Thumbs.db
+Desktop.ini

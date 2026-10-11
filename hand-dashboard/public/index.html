@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand Motion Studio</title>
+
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    --line: #25364b;
+    --text: #e8f3fb;
+    --muted: #8fa8bf;
+    --cyan: #78dcf2;
+    margin: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #080f19;
+    color: var(--text);
+    font: 13px "Segoe UI", Arial, sans-serif;
+  }
+
+  header {
+    height: 66px;
+    flex: none;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .motion-brand { display: flex; align-items: center; gap: 12px; }
+
+  .motion-logo {
+    width: 35px;
+    height: 35px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #3b657a;
+    border-radius: 11px;
+    color: var(--cyan);
+    background: linear-gradient(145deg, #1c4053, #12212e);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.4px;
+  }
+
+  header p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+  .motion-tag { font-size: 10px; letter-spacing: 1.5px; color: var(--cyan); }
+
+  button {
+    padding: 8px 12px;
+    border: 1px solid #30445b;
+    border-radius: 7px;
+    background: #192a3d;
+    color: var(--text);
+    font: 500 12px "Segoe UI", Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  button:hover { background: #244158; border-color: #5b9bb4; }
+  button.active { background: #89dff1; border-color: #89dff1; color: #0b2636; }
+  button.danger { background: #332331; color: #f6bfc6; border-color: #623848; }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+  }
+
+  .motion-actions {
+    flex: none;
+    height: 43px;
+    margin: 0 20px 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #101b29;
+  }
+
+  .motion-actions > span {
+    margin: 0 8px 0 6px;
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  .container {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 318px;
+    gap: 14px;
+    padding: 0 20px 10px;
+  }
+
+  .motion-stage-column {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hand-stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #101d2d;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+
+  .hand-stage-top,
+  .viewport-toolbar,
+  .hand-stage-footer {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+  }
+
+  .viewport-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #b1cce0;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .viewport-mark {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #5dd4e8;
+    box-shadow: 0 0 12px #5dd4e84d;
+  }
+
+  .hand-source {
+    border-radius: 20px;
+    padding: 6px 10px;
+    background: #1c3347;
+    color: #b7d3e3;
+    font-size: 11px;
+  }
+
+  .hand-source.is-live { background: #133e3b; color: #a4ead9; }
+  .viewport-toolbar { padding-block: 8px; }
+  .hand-side { color: #94a6b4; font-size: 10px; letter-spacing: 1.7px; }
+  .view-controls { display: flex; gap: 4px; }
+
+  .view-controls button {
+    padding: 5px 9px;
+    font-size: 10px;
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .view-controls button.active {
+    background: #294a60;
+    border-color: #427088;
+    color: #c5f4ff;
+  }
+
+  .hand-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    background: radial-gradient(
+      ellipse at 50% 42%,
+      #26475d 0%,
+      #13283a 45%,
+      #0b1524 85%
+    );
+  }
+
+  .hand-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .hand-canvas:active { cursor: grabbing; }
+
+  .view-help {
+    position: absolute;
+    bottom: 12px;
+    left: 16px;
+    color: #88afc8;
+    font-size: 9px;
+    letter-spacing: 1px;
+    pointer-events: none;
+  }
+
+  .tracking-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    pointer-events: none;
+    background: #0b1726d9;
+  }
+
+  .tracking-overlay strong {
+    color: #d0f3ff;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .tracking-overlay span { color: #9bbbd0; font-size: 12px; }
+
+  .tracking-ring {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #476377;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    box-shadow: 0 0 0 8px #47637715;
+    position: relative;
+  }
+
+  .tracking-ring::after {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    background: #5bc8e0;
+    border-radius: 50%;
+  }
+
+  .hand-stage-footer {
+    padding-block: 8px;
+    font-size: 10px;
+    color: #9bb9ce;
+    border-top: 1px solid #ffffff0b;
+  }
+
+  .finger-telemetry {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    background: #0e1a29;
+    border-top: 1px solid #ffffff0b;
+  }
+
+  .finger-stat {
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    border-right: 1px solid #ffffff08;
+  }
+
+  .finger-stat span { font-size: 10px; color: var(--muted); }
+  .finger-stat strong { font: 500 13px Consolas, monospace; color: #a5eeff; }
+
+  .motion-presets {
+    flex: none;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #101b29;
+  }
+
+  .motion-presets > span {
+    color: var(--muted);
+    font-size: 11px;
+    margin-right: 5px;
+  }
+
+  .motion-presets button { flex: 1; padding: 8px 4px; font-size: 11px; }
+
+  .motion-sidebar {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .motion-card {
+    border: 1px solid var(--line);
+    background: #101c2b;
+    border-radius: 13px;
+    padding: 13px;
+    min-width: 0;
+  }
+
+  h2 { font-size: 14px; font-weight: 600; margin: 0 0 5px; }
+  .motion-card > p { color: var(--muted); font-size: 11px; margin: 0 0 10px; }
+
+  .slider-card {
+    background: #162539;
+    border-radius: 8px;
+    padding: 5px 9px;
+    margin-top: 4px;
+  }
+
+  .slider-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2px;
+    font-size: 12px;
+  }
+
+  .slider-value { color: #a5eeff; }
+
+  .finger-slider {
+    display: block;
+    width: 100%;
+    height: 14px;
+    padding: 0;
+    margin: 0;
+    accent-color: #79d9ee;
+    cursor: pointer;
+  }
+
+  .motion-recordings {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .motion-record-buttons { display: flex; gap: 6px; margin: 6px 0 8px; }
+  .motion-record-buttons button { flex: 1; padding: 6px 10px; }
+  .motion-save { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+
+  #recordingName {
+    min-width: 0;
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #30445b;
+    background: #0b1624;
+    color: var(--text);
+    border-radius: 7px;
+    font-size: 12px;
+  }
+
+  #recordingName::placeholder { color: var(--muted); }
+
+  #recordingsList {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #3d5b73 transparent;
+  }
+
+  #recordingsList > p { color: var(--muted); font-size: 12px; }
+
+  .recording-item {
+    margin-bottom: 7px;
+    padding: 9px;
+    background: #132236;
+    border: 1px solid #263c52;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px 6px;
+    align-items: center;
+  }
+
+  .recording-item strong {
+    grid-column: 1;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .recording-item p {
+    grid-column: 1;
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+  }
+
+  .recording-item button { grid-row: 1 / 3; padding: 6px 8px; font-size: 10px; }
+  .recording-item button:nth-of-type(1) { grid-column: 2; }
+
+  .recording-item button:nth-of-type(2) {
+    grid-column: 3;
+    color: #d6a6b4;
+    background: transparent;
+  }
+
+  .motion-status-bar {
+    min-height: 32px;
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 20px;
+    padding-bottom: 9px;
+  }
+
+  .motion-status-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--cyan);
+    flex: none;
+  }
+
+  #status { font-size: 11px; color: #a6c4d9; overflow-wrap: anywhere; }
+
+  @media (max-height: 700px) and (min-width: 901px) {
+    header { height: 55px; }
+    .motion-card { padding: 10px; }
+    .slider-card { padding: 4px 9px; margin-top: 3px; }
+    .motion-card > p { display: none; }
+    .finger-stat { padding: 8px 10px; }
+  }
+
+  @media (max-width: 1100px) and (min-width: 901px) {
+    .container { grid-template-columns: minmax(0, 1fr) 290px; padding-inline: 12px; }
+    .finger-stat { padding-inline: 8px; }
+  }
+
+  @media (max-width: 900px) {
+    body { height: auto; min-height: 100dvh; overflow: auto; }
+    header { padding-inline: 12px; }
+    .motion-tag { display: none; }
+    .motion-actions { margin-inline: 12px; height: auto; flex-wrap: wrap; padding: 7px; }
+    .motion-actions > span { display: none; }
+    .motion-actions button { flex: 1; white-space: nowrap; }
+    .container { display: flex; flex-direction: column; padding: 0 12px 10px; }
+    .hand-stage { flex: none; }
+    .hand-viewport { flex: none; height: 340px; }
+    .motion-presets { flex-wrap: wrap; }
+    .motion-presets > span { width: 100%; }
+    .motion-presets button { flex: 1 0 25%; }
+    .motion-sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+    #recordingsList { max-height: 190px; flex: auto; }
+    .motion-status-bar { margin-inline: 12px; }
+  }
+
+  @media (max-width: 540px) {
+    .motion-sidebar { display: flex; }
+    .finger-stat { padding: 9px 5px; flex-direction: column; gap: 4px; }
+    .hand-stage-footer { flex-wrap: wrap; }
+    .viewport-title { font-size: 9px; letter-spacing: 1px; }
+    .hand-stage-top { padding: 12px; gap: 6px; }
+    .hand-source { font-size: 9px; }
+  }
+</style>
+</head>
+
+<body>
+<header>
+  <div class="motion-brand">
+    <div class="motion-logo" aria-hidden="true">
+      <svg width="23" height="23" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.5"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 12V5a1.5 1.5 0 0 1 3 0v6M11 11V3a1.5 1.5 0 0 1 3 0v8M14 11V5a1.5 1.5 0 0 1 3 0v7M17 12V8a1.5 1.5 0 0 1 3 0v7c0 4-3 7-7 7h-1c-2 0-4-1-5-3l-3-5a1.7 1.7 0 0 1 3-2l1 1"/>
+      </svg>
+    </div>
+
+    <div>
+      <h1>Hand Motion Studio</h1>
+      <p>Track, control and capture movement</p>
+    </div>
+  </div>
+
+  <span class="motion-tag">ROBOTIC HAND / RIGHT</span>
+</header>
+
+<nav class="motion-actions" aria-label="Hand control mode">
+  <span>CONTROL MODE</span>
+  <button id="liveButton" onclick="startLiveMode()">Live tracking</button>
+  <button id="manualButton" class="active" onclick="manualMode()">Manual control</button>
+  <button class="danger" onclick="offMode()"
+    title="Stops software motion and sends the open-hand command">
+    Stop &amp; open hand
+  </button>
+</nav>
+
+<main class="container">
+  <section class="motion-stage-column" aria-label="Right-hand digital twin">
+    <div class="hand-stage">
+      <div class="hand-stage-top">
+        <div class="viewport-title">
+          <span class="viewport-mark"></span>HAND DIGITAL TWIN
+        </div>
+        <span id="handSource" class="hand-source" role="status">Manual preview</span>
+      </div>
+
+      <div class="viewport-toolbar">
+        <span class="hand-side">RIGHT HAND</span>
+        <div class="view-controls" aria-label="Hand view controls">
+          <button id="solidView" class="active"
+            onclick="setHandView(false)" aria-pressed="true">Glass</button>
+          <button id="jointView"
+            onclick="setHandView(true)" aria-pressed="false">Glow</button>
+          <button onclick="handView.resetView?.()">Reset view</button>
+        </div>
+      </div>
+
+      <div class="hand-viewport">
+        <canvas id="handCanvas" class="hand-canvas" tabindex="0"
+          role="img" aria-label="Animated right hand"></canvas>
+
+        <div id="trackingOverlay" class="tracking-overlay" hidden>
+          <div class="tracking-ring"></div>
+          <strong>Waiting for your right hand</strong>
+          <span>Place it above the Leap Motion sensor</span>
+        </div>
+
+        <div class="view-help">DRAG TO ROTATE · SCROLL TO ZOOM</div>
+      </div>
+
+      <div class="hand-stage-footer">
+        <span id="trackingDetail">Finger curl preview</span>
+        <span id="viewRenderNote">Fixed proportions · right hand</span>
+      </div>
+
+      <div id="fingerTelemetry" class="finger-telemetry"
+        aria-label="Finger curl percentages"></div>
+    </div>
+
+    <div class="motion-presets" aria-label="Demo gestures">
+      <span>GESTURES</span>
+      <button onclick="playGesture('open')">Open Hand</button>
+      <button onclick="playGesture('fist')">Fist</button>
+      <button onclick="playGesture('point')">Point</button>
+      <button onclick="playGesture('pinch')">Pinch</button>
+      <button onclick="playDemoWave()">Wave</button>
+      <button onclick="playDemoGrasp()">Grasp</button>
+    </div>
+  </section>
+
+  <aside class="motion-sidebar">
+    <section class="motion-card motion-controls">
+      <h2>Finger control</h2>
+      <p>0% open · 100% closed. Moving a slider switches to manual.</p>
+      <div id="fingerControls"></div>
+      <div id="valuesBox" hidden>HAND 0 0 0 0 0</div>
+    </section>
+
+    <section class="motion-card motion-recordings">
+      <h2>Motion recordings</h2>
+
+      <div class="motion-record-buttons">
+        <button id="recordButton" onclick="startRecording()">● Record</button>
+        <button onclick="stopRecording()">Stop recording</button>
+      </div>
+
+      <div class="motion-save">
+        <input id="recordingName" placeholder="Recording name"
+          aria-label="Recording name">
+        <button onclick="saveRecording()">Save</button>
+      </div>
+
+      <div id="recordingsList"><p>No recordings yet.</p></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="motion-status-bar">
+  <span class="motion-status-dot" aria-hidden="true"></span>
+  <span id="status" role="status">Ready for manual control.</span>
+</footer>
+
+<script src="/hand-view-fallback.js"></script>
+<script src="/hand-view.js"></script>
+
+<script>
+const fingers = ["thumb", "index", "middle", "ring", "pinky"];
+const $ = id => document.getElementById(id);
+
+const emptyHand = () =>
+  Object.fromEntries(fingers.map(name => [name, 0]));
+
+const clamp = value =>
+  Math.max(0, Math.min(100, Math.round(Number(value) || 0)));
+
+const normalizeHand = hand =>
+  Object.fromEntries(fingers.map(name => [name, clamp(hand?.[name])]));
+
+// Generate repeated controls once.
+for (const name of fingers) {
+  const title = name[0].toUpperCase() + name.slice(1);
+
+  $("fingerControls").insertAdjacentHTML("beforeend", `
+    <div class="slider-card">
+      <div class="slider-row">
+        <label for="${name}Slider">${title}</label>
+        <span id="${name}Value" class="slider-value">0</span>
+      </div>
+      <input id="${name}Slider" class="finger-slider"
+        type="range" min="0" max="100" value="0"
+        oninput="manualSliderChange()"
+        aria-label="${title} finger curl">
+    </div>
+  `);
+
+  $("fingerTelemetry").insertAdjacentHTML("beforeend", `
+    <div class="finger-stat">
+      <span>${title}</span>
+      <strong id="${name}VisualValue">0%</strong>
+    </div>
+  `);
+}
+
+const handView = new HandView($("handCanvas"));
+configureHandView(handView);
+
+function configureHandView(view) {
+  const base = Object.getPrototypeOf(view);
+  if (!view.parts || !base.updateMeshes) return;
+
+  const Vector = view.palm.position.constructor;
+  const Quaternion = view.palm.quaternion.constructor;
+  const Matrix = view.palm.matrix.constructor;
+  const V = p => new Vector(...p);
+
+  const clone = pose => ({
+    palm: pose.palm.slice(),
+    wrist: pose.wrist.slice(),
+    fingers: pose.fingers.map(f => ({
+      name: f.name,
+      points: f.points.map(p => p.slice()),
+      widths: f.widths.slice()
+    }))
+  });
+
+  // Capture the original model as the permanent reference.
+  base.setCurl.call(view, {});
+
+  const rest = clone(view.target);
+
+  const mirrorManual =
+    rest.fingers[0].points[1][0] <
+    rest.fingers[4].points[1][0];
+
+  const referencePose = pose => {
+    const result = clone(pose);
+
+    if (mirrorManual) {
+      const flip = p => [-p[0], p[1], p[2]];
+      result.palm = flip(result.palm);
+      result.wrist = flip(result.wrist);
+
+      for (const finger of result.fingers) {
+        finger.points = finger.points.map(flip);
+      }
+    }
+
+    return result;
+  };
+
+  const model = referencePose(rest);
+
+  const lengths = model.fingers.map(f =>
+    [1, 2, 3].map(j =>
+      V(f.points[j]).distanceTo(V(f.points[j + 1]))
+    )
+  );
+
+  const direction = (finger, j) =>
+    V(finger.points[j + 1]).sub(V(finger.points[j])).normalize();
+
+  const palmRotation = pose => {
+    const knuckles = pose.fingers.slice(1).map(f => V(f.points[1]));
+
+    const center = knuckles
+      .reduce((sum, p) => sum.add(p), new Vector())
+      .multiplyScalar(.25);
+
+    const up = center.sub(V(pose.wrist)).normalize();
+    const across = knuckles[3].clone().sub(knuckles[0]);
+
+    const right = across
+      .addScaledVector(up, -across.dot(up))
+      .normalize();
+
+    if (up.lengthSq() < .5 || right.lengthSq() < .5) return null;
+
+    const normal = new Vector().crossVectors(right, up).normalize();
+    up.crossVectors(normal, right).normalize();
+
+    return new Quaternion().setFromRotationMatrix(
+      new Matrix().makeBasis(right, up, normal)
+    );
+  };
+
+  const referenceInverse = palmRotation(model).invert();
+
+  const makeState = (pose, tracked) => {
+    const palm = tracked ? palmRotation(pose) : new Quaternion();
+    if (!palm) return null;
+
+    const rotation = tracked ? palm.multiply(referenceInverse) : palm;
+    const inverse = rotation.clone().invert();
+
+    return {
+      rotation,
+      directions: pose.fingers.map((f, i) =>
+        [1, 2, 3].map(j => {
+          const d = direction(f, j);
+
+          return d.lengthSq() > .5
+            ? d.applyQuaternion(inverse)
+            : direction(model.fingers[i], j);
+        })
+      )
+    };
+  };
+
+  let targetState = makeState(model, false);
+
+  const renderState = {
+    rotation: targetState.rotation.clone(),
+    directions: targetState.directions.map(f => f.map(d => d.clone()))
+  };
+
+  // Reconstruct poses with the original fixed lengths and widths.
+  const poseFromState = state => ({
+    palm: V(model.palm).applyQuaternion(state.rotation).toArray(),
+    wrist: V(model.wrist).applyQuaternion(state.rotation).toArray(),
+
+    fingers: model.fingers.map((f, i) => {
+      const points = f.points.slice(0, 2).map(p =>
+        V(p).applyQuaternion(state.rotation).toArray()
+      );
+
+      state.directions[i].forEach((d, j) => {
+        points.push(
+          V(points.at(-1))
+            .add(
+              d.clone()
+                .applyQuaternion(state.rotation)
+                .multiplyScalar(lengths[i][j])
+            )
+            .toArray()
+        );
+      });
+
+      return { name: f.name, points, widths: f.widths.slice() };
+    })
+  });
+
+ view.setCurl = values => {
+  base.setCurl.call(view, values);
+  const state = makeState(model, false);
+
+  const curls = model.fingers.map(f =>
+    Math.max(0, Math.min(100, Number(values?.[f.name]) || 0)) / 100
+  );
+
+  const spherical = (heading, bend) => new Vector(
+    Math.sin(heading) * Math.cos(bend),
+    Math.cos(heading) * Math.cos(bend),
+    Math.sin(bend)
+  );
+
+  // Cumulative joint angles for a fully closed fist.
+  for (let finger = 1; finger < 5; finger++) {
+    state.directions[finger] = [1, 2, 3].map((joint, segment) => {
+      const open = direction(model.fingers[finger], joint);
+      const heading =
+        Math.atan2(open.x, open.y) * (1 - .8 * curls[finger]);
+
+      return spherical(
+        heading,
+        [1.45, 3.02, 4.05][segment] * curls[finger]
+      );
+    });
+  }
+
+  // Thumb crosses the palm and bends inward.
+  state.directions[0] = [1, 2, 3].map((joint, segment) => {
+    const open = direction(model.fingers[0], joint);
+    const heading = Math.atan2(open.x, open.y)
+      - [1.38, 1.93, 2.48][segment] * curls[0];
+
+    return spherical(
+      heading,
+      [.95, .5, -.35][segment] * curls[0]
+    );
+  });
+
+  // Recognize a pinch when thumb/index close and other fingers stay open.
+  const pinch = Math.min(curls[0], curls[1])
+    * (1 - Math.max(curls[2], curls[3], curls[4]));
+
+  if (pinch > 0) {
+    const indexDirections =
+      [.6, 2.45, 3.05].map(bend => spherical(0, bend));
+
+    const contact = V(model.fingers[1].points[1]);
+
+    indexDirections.forEach((d, segment) => {
+      contact.addScaledVector(d, lengths[1][segment]);
+    });
+
+    // Thumb approaches the shared contact from the opposite direction.
+    const thumbTipDirection = indexDirections[2].clone().negate();
+    const thumbBase = V(model.fingers[0].points[1]);
+
+    const end = contact.clone()
+      .addScaledVector(thumbTipDirection, -lengths[0][2]);
+
+    const offset = end.clone().sub(thumbBase);
+    const distance = offset.length();
+    const first = lengths[0][0];
+    const second = lengths[0][1];
+
+    // Solve the thumb joints without changing any bone lengths.
+    if (
+      distance > Math.abs(first - second) + .0001 &&
+      distance < first + second - .0001
+    ) {
+      const axis = offset.divideScalar(distance);
+      const outward = new Vector(1, 0, 0);
+
+      outward
+        .addScaledVector(axis, -outward.dot(axis))
+        .normalize();
+
+      const along = (
+        first * first - second * second + distance * distance
+      ) / (2 * distance);
+
+      const height = Math.sqrt(
+        Math.max(0, first * first - along * along)
+      );
+
+      const elbow = thumbBase.clone()
+        .addScaledVector(axis, along)
+        .addScaledVector(outward, height);
+
+      const thumbDirections = [
+        elbow.clone().sub(thumbBase).normalize(),
+        end.clone().sub(elbow).normalize(),
+        thumbTipDirection
+      ];
+
+      for (let segment = 0; segment < 3; segment++) {
+        state.directions[1][segment]
+          .lerp(indexDirections[segment], pinch)
+          .normalize();
+
+        state.directions[0][segment]
+          .lerp(thumbDirections[segment], pinch)
+          .normalize();
+      }
+    }
+  }
+
+  targetState = state;
+  view.target = poseFromState(state);
+};
+
+  view.setTracked = frame => {
+    if (frame?.hand !== "right" || !frame.tracked) {
+      view.clearTracking();
+      return;
+    }
+
+    base.setTracked.call(view, frame);
+    const state = makeState(view.target, true);
+
+    if (!state) {
+      view.clearTracking();
+      return;
+    }
+
+    targetState = state;
+    view.target = poseFromState(state);
+
+    view.canvas.setAttribute(
+      "aria-label",
+      "Fixed-proportion right hand animated by Leap Motion"
+    );
+  };
+
+  // Preserve the original reference meshes.
+  view.palm.children[0].geometry = view.palm.children[1].geometry;
+
+  for (const part of view.parts.flat()) {
+    part.body.geometry = part.seam.geometry;
+    part.body.visible = part.joint.visible = true;
+    part.seam.visible = part.left.visible = part.right.visible = false;
+  }
+
+  view.jointMaterial.color.setHex(0x111d28);
+  view.jointMaterial.metalness = .55;
+  view.jointMaterial.roughness = .35;
+
+  for (const dot of view.jointDots) {
+    dot.scale.setScalar(1);
+    dot.visible = true;
+  }
+
+  // Use the renderer's existing Three.js classes.
+  const Group = view.palm.constructor;
+  const Line = view.lines.constructor;
+  const Geometry = view.lines.geometry.constructor;
+  const Attribute = view.lines.geometry.attributes.position.constructor;
+  const LineMaterial = view.lines.material.constructor;
+  const Mesh = view.parts[0][0].body.constructor;
+  const Plane = view.palm.children[2].geometry.constructor;
+  const BasicMaterial = view.palm.children[2].material.constructor;
+  const Texture = view.badgeTexture.constructor;
+
+  const guides = new Group();
+  view.palm.add(guides);
+
+  const lineMaterial = new LineMaterial({
+    color: 0x789fff,
+    transparent: true,
+    opacity: .68,
+    depthTest: false,
+    toneMapped: false
+  });
+
+  const ring = (rx, ry, plane = "xy") => {
+    const positions = [];
+
+    for (let i = 0; i < 64; i++) {
+      for (const angle of [
+        i * Math.PI / 32,
+        (i + 1) * Math.PI / 32
+      ]) {
+        const x = Math.cos(angle) * rx;
+        const y = Math.sin(angle) * ry;
+
+        positions.push(
+          x,
+          plane === "xy" ? y : 0,
+          plane === "xy" ? 0 : y
+        );
+      }
+    }
+
+    const geometry = new Geometry();
+
+    geometry.setAttribute(
+      "position",
+      new Attribute(new Float32Array(positions), 3)
+    );
+
+    const object = new Line(geometry, lineMaterial);
+    object.renderOrder = 11;
+
+    return object;
+  };
+
+  // Blue palm rings with a pale green center.
+  for (const radius of [29, 23, 7]) {
+    const circle = ring(radius, radius);
+    circle.position.set(0, -2, 7);
+
+    if (radius === 7) {
+      circle.material = lineMaterial.clone();
+      circle.material.color.setHex(0xd6ffc8);
+      circle.material.opacity = .9;
+    }
+
+    guides.add(circle);
+  }
+
+  for (const y of [-57, -69]) {
+    const cuff = ring(26, 9);
+    cuff.position.set(0, y, 0);
+    guides.add(cuff);
+  }
+
+  // Soft blue fingertip halos with bright white centers.
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = glowCanvas.height = 128;
+
+  const ctx = glowCanvas.getContext("2d");
+  const gradient = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+
+  gradient.addColorStop(0, "rgba(255,255,255,1)");
+  gradient.addColorStop(.10, "rgba(235,255,255,1)");
+  gradient.addColorStop(.24, "rgba(115,195,255,.95)");
+  gradient.addColorStop(.55, "rgba(50,95,255,.36)");
+  gradient.addColorStop(1, "rgba(65,115,255,0)");
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 128, 128);
+
+  const glowTexture = new Texture(glowCanvas);
+
+  const haloMaterial = new BasicMaterial({
+    map: glowTexture,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    blending: 2,
+    toneMapped: false
+  });
+
+  const haloGeometry = new Plane(28, 28);
+
+  const halos = model.fingers.map(() => {
+    const halo = new Mesh(haloGeometry, haloMaterial);
+    halo.renderOrder = 12;
+    view.hand.add(halo);
+    return halo;
+  });
+
+  const jointRingMaterial = lineMaterial.clone();
+  jointRingMaterial.color.setHex(0xe3f5ff);
+  jointRingMaterial.opacity = .92;
+
+  const jointRings = model.fingers.map(() =>
+    [1, 2, 3].map(() => {
+      const circle = ring(3.1, 3.1);
+      circle.material = jointRingMaterial;
+      view.hand.add(circle);
+      return circle;
+    })
+  );
+
+  // Bright 3D bone tubes rather than thin screen-space lines.
+  const Cylinder = view.palm.children[4].geometry.constructor;
+  const boneGeometry = new Cylinder(.60, .60, 1, 10);
+  const auraGeometry = new Cylinder(1.3, 1.3, 1, 10);
+
+  const boneMaterial = new BasicMaterial({
+    color: 0xeefaff,
+    depthTest: false,
+    depthWrite: false,
+    toneMapped: false
+  });
+
+  const auraMaterial = new BasicMaterial({
+    color: 0x6c9fff,
+    transparent: true,
+    opacity: .17,
+    depthTest: false,
+    depthWrite: false,
+    blending: 2,
+    toneMapped: false
+  });
+
+  const bones = new Group();
+  view.hand.add(bones);
+
+  const boneSegments = model.fingers.map(() =>
+    [0, 1, 2, 3].map(() => {
+      const core = new Mesh(boneGeometry, boneMaterial);
+      const aura = new Mesh(auraGeometry, auraMaterial);
+
+      core.renderOrder = 11;
+      aura.renderOrder = 10;
+
+      bones.add(core, aura);
+      return { core, aura };
+    })
+  );
+
+  const axisY = new Vector(0, 1, 0);
+
+  // One reference frame keeps the size consistent between both views.
+  let framingPoints = [];
+
+  const fitViewport = () => {
+    if (!framingPoints.length) return;
+
+    view.camera.updateMatrixWorld(true);
+
+    const right = new Vector().setFromMatrixColumn(
+      view.camera.matrixWorld, 0
+    );
+
+    const up = new Vector().setFromMatrixColumn(
+      view.camera.matrixWorld, 1
+    );
+
+    const target = view.controls.target;
+
+    const xs = framingPoints.map(p =>
+      p.clone().sub(target).dot(right)
+    );
+
+    const ys = framingPoints.map(p =>
+      p.clone().sub(target).dot(up)
+    );
+
+    const minX = Math.min(...xs) - 14;
+    const maxX = Math.max(...xs) + 14;
+    const minY = Math.min(...ys) - 14;
+    const maxY = Math.max(...ys) + 14;
+
+    const shift = right
+      .multiplyScalar((minX + maxX) / 2)
+      .add(up.multiplyScalar((minY + maxY) / 2));
+
+    view.camera.position.add(shift);
+    view.controls.target.add(shift);
+
+    // Leave breathing room around the hand and Glow halos.
+    view.camera.zoom = Math.min(
+      (view.camera.right - view.camera.left) * .76 / (maxX - minX),
+      (view.camera.top - view.camera.bottom) * .76 / (maxY - minY),
+      1.15
+    );
+
+    view.camera.updateProjectionMatrix();
+    view.controls.update();
+  };
+
+  let glowMode = false;
+
+  view.setXray = value => {
+    glowMode = Boolean(value);
+    view.xray = glowMode;
+    view.skeleton.visible = true;
+
+    // Explicitly restore transparency on every view change.
+    const shell = view.shellMaterial;
+
+    shell.color.setHex(0x7aceed);
+    shell.metalness = .05;
+    shell.roughness = .08;
+    shell.clearcoat = .5;
+    shell.clearcoatRoughness = .24;
+    shell.envMapIntensity = .8;
+
+    for (const material of [
+      shell,
+      view.panelMaterial,
+      view.jointMaterial,
+      view.boltMaterial,
+      view.accentMaterial
+    ]) {
+      const isGlass = material === shell;
+
+      material.transparent = isGlass || glowMode;
+      material.opacity = glowMode ? .06 : (isGlass ? .25 : 1);
+      material.depthWrite = !isGlass && !glowMode;
+      material.needsUpdate = true;
+    }
+
+    view.lines.material.transparent = true;
+    view.lines.material.depthTest = false;
+    view.lines.material.depthWrite = false;
+
+    view.palm.children.slice(0, 6).forEach((mesh, i) => {
+      mesh.visible = !glowMode && [0, 4, 5].includes(i);
+    });
+
+    for (const part of view.parts.flat()) {
+      part.body.visible = part.joint.visible = !glowMode;
+    }
+
+    guides.visible = glowMode;
+    bones.visible = glowMode;
+
+    for (const halo of halos) halo.visible = glowMode;
+    for (const circle of jointRings.flat()) circle.visible = glowMode;
+
+    view.lines.material.color.setHex(
+      glowMode ? 0xe3faff : 0x78f0f5
+    );
+
+    // Glow uses the brighter tube skeleton.
+    view.lines.material.opacity = glowMode ? 0 : .40;
+
+    for (const dot of view.jointDots) {
+      dot.material.color.setHex(
+        glowMode ? 0xe7fcff : 0x4ee3ee
+      );
+
+      dot.material.depthTest = false;
+      dot.material.depthWrite = false;
+      dot.scale.setScalar(glowMode ? .50 : 1);
+    }
+  };
+
+  view.setXray(false);
+  view.renderer.toneMappingExposure = .9;
+  view.renderer.setClearColor(0x000000, 0);
+  view.scene.background = null;
+
+  view.scene.traverse(object => {
+    if (object.material?.type === "ShadowMaterial") {
+      object.material.opacity = .055;
+    }
+  });
+
+  view.resetView = () => {
+    view.camera.position.set(82, 42, 390);
+    view.controls.target.set(0, 25, 0);
+    view.camera.zoom = 1;
+    view.camera.updateProjectionMatrix();
+
+    const damping = view.controls.enableDamping;
+    view.controls.enableDamping = false;
+    view.controls.update();
+    view.controls.enableDamping = damping;
+
+    fitViewport();
+  };
+
+  const previousDestroy = view.destroy.bind(view);
+
+  view.destroy = () => {
+    previousDestroy();
+    glowTexture.dispose();
+  };
+
+  // Smooth directions and rotations without changing bone dimensions.
+  let lastDraw = performance.now();
+
+  view.updateMeshes = () => {
+    const now = performance.now();
+    const dt = Math.min(100, Math.max(0, now - lastDraw));
+    lastDraw = now;
+
+    const t = view.reduceMotion
+      ? 1
+      : 1 - Math.exp(-dt / (view.live ? 45 : 80));
+
+    renderState.rotation.slerp(targetState.rotation, t);
+
+    renderState.directions.forEach((f, i) => {
+      f.forEach((d, j) => {
+        const next = targetState.directions[i][j];
+        d.lerp(next, t);
+
+        if (d.lengthSq() < .0001) d.copy(next);
+        d.normalize();
+      });
+    });
+
+    view.pose = poseFromState(renderState);
+    base.updateMeshes.call(view);
+
+    if (glowMode) {
+      view.pose.fingers.forEach((f, i) => {
+        boneSegments[i].forEach(({ core, aura }, j) => {
+          const start = V(f.points[j]);
+          const end = V(f.points[j + 1]);
+          const delta = end.clone().sub(start);
+          const length = delta.length();
+          const midpoint = start.add(end).multiplyScalar(.5);
+
+          const rotation = new Quaternion().setFromUnitVectors(
+            axisY,
+            delta.normalize()
+          );
+
+          for (const mesh of [core, aura]) {
+            mesh.position.copy(midpoint);
+            mesh.quaternion.copy(rotation);
+            mesh.scale.set(1, Math.max(.001, length), 1);
+          }
+        });
+
+        halos[i].position.copy(V(f.points[4]));
+        halos[i].quaternion.copy(view.camera.quaternion);
+
+        jointRings[i].forEach((circle, j) => {
+          circle.position.copy(V(f.points[j + 1]));
+          circle.quaternion.copy(view.camera.quaternion);
+        });
+      });
+    }
+  };
+
+  view.setCurl({});
+  view.pose = poseFromState(renderState);
+  view.updateMeshes();
+  view.hand.updateMatrixWorld(true);
+
+  framingPoints = model.fingers.flatMap(f => f.points.map(V));
+
+  // Include wrist guides when calculating the common camera framing.
+  for (const guide of guides.children) {
+    const position = guide.geometry.attributes.position;
+
+    for (let i = 0; i < position.count; i++) {
+      framingPoints.push(
+        new Vector()
+          .fromBufferAttribute(position, i)
+          .applyMatrix4(guide.matrixWorld)
+      );
+    }
+  }
+
+  const originalResize = view.resize.bind(view);
+
+  view.resize = () => {
+    originalResize();
+    fitViewport();
+  };
+
+  view.controls.minZoom = .4;
+  view.controls.maxZoom = 1.8;
+  view.resetView();
+
+  // Animate the fixed rig directly.
+  cancelAnimationFrame(view.animationId);
+
+  let lastRender = 0;
+
+  view.tick = time => {
+    view.controls.update();
+
+    if (!view.contextLost && time - lastRender >= 1000 / 45) {
+      view.updateMeshes();
+      view.renderer.render(view.scene, view.camera);
+      lastRender = time;
+    }
+
+    view.animationId = requestAnimationFrame(view.tick);
+  };
+
+  view.animationId = requestAnimationFrame(view.tick);
+}
+
+function setHandView(glow) {
+  handView.setXray?.(glow);
+
+  for (const [id, active] of [
+    ["solidView", !glow],
+    ["jointView", glow]
+  ]) {
+    $(id).classList.toggle("active", active);
+    $(id).setAttribute("aria-pressed", String(active));
+  }
+}
+
+// Dashboard state.
+let currentHand = emptyHand();
+
+let liveTracking = false;
+let leapSource = null;
+let liveWatchdog = null;
+let liveServoTimer = null;
+let liveServoFrame = null;
+let liveServoBusy = false;
+let liveServoLastCommand = "";
+let lastLeapFrameAt = 0;
+let motionEpoch = 0;
+
+let isRecording = false;
+let currentRecording = [];
+let recordingStartTime = 0;
+
+let playbackTimer = null;
+let isPlaybackRunning = false;
+let activePlaybackFileName = null;
+let recordingsLoadId = 0;
+
+const setStatus = text => {
+  $("status").textContent = text;
+};
+
+async function api(
+  url,
+  body,
+  method = body === undefined ? "GET" : "POST"
+) {
+  const response = await fetch(url, {
+    method,
+    ...(body === undefined ? {} : {
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok || !result.ok) {
+    throw new Error(result.error || "Request failed.");
+  }
+
+  return result;
+}
+
+function updateVisual(hand) {
+  currentHand = normalizeHand(hand);
+
+  if (!liveTracking) handView.setCurl(currentHand);
+
+  for (const name of fingers) {
+    $(name + "Slider").value = currentHand[name];
+    $(name + "Value").textContent = currentHand[name];
+    $(name + "VisualValue").textContent = currentHand[name] + "%";
+  }
+
+  $("valuesBox").textContent =
+    "HAND " + fingers.map(name => currentHand[name]).join(" ");
+}
+
+function captureFrame(hand) {
+  if (isRecording) {
+    currentRecording.push({
+      time: Date.now() - recordingStartTime,
+      hand: { ...hand }
+    });
+  }
+}
+
+async function sendHand(hand) {
+  updateVisual(hand);
+
+  const command = { ...currentHand };
+  const epoch = motionEpoch;
+
+  captureFrame(command);
+
+  try {
+    const result = await api("/hand", command);
+
+    if (epoch === motionEpoch && !liveTracking) {
+      setStatus(
+        (result.preview ? "Preview: " : "Sent: ") + result.command
+      );
+    }
+  } catch (error) {
+    if (epoch === motionEpoch && !liveTracking) {
+      setStatus("Control error: " + error.message);
+    }
+  }
+}
+
+function trackingLabel(text, detail, active = false) {
+  $("handSource").textContent = text;
+  $("handSource").classList.toggle("is-live", active);
+  $("trackingDetail").textContent = detail;
+}
+
+function stopPlayback() {
+  motionEpoch++;
+  clearTimeout(playbackTimer);
+  playbackTimer = null;
+
+  const wasPlaying = isPlaybackRunning;
+
+  isPlaybackRunning = false;
+  activePlaybackFileName = null;
+
+  if (wasPlaying) loadRecordings();
+}
+
+function stopLiveMode() {
+  motionEpoch++;
+  liveTracking = false;
+
+  clearInterval(liveServoTimer);
+  clearInterval(liveWatchdog);
+  leapSource?.close();
+
+  liveServoTimer = liveWatchdog = leapSource = null;
+  liveServoFrame = null;
+  lastLeapFrameAt = 0;
+
+  $("liveButton").classList.remove("active");
+  $("manualButton").classList.add("active");
+
+  trackingLabel("Manual preview", "Finger curl preview");
+  handView.setCurl(currentHand);
+}
+
+function manualMode() {
+  stopPlayback();
+  stopLiveMode();
+  setStatus("Manual control ready.");
+}
+
+function trackingMissing(text, detail) {
+  liveServoFrame = null;
+  lastLeapFrameAt = 0;
+  handView.clearTracking();
+  trackingLabel(text, detail);
+}
+
+function startLiveMode() {
+  stopPlayback();
+  stopLiveMode();
+
+  liveTracking = true;
+  const epoch = motionEpoch;
+
+  $("liveButton").classList.add("active");
+  $("manualButton").classList.remove("active");
+
+  trackingMissing(
+    "Waiting for Leap Motion",
+    "Show your right hand above the sensor"
+  );
+
+  setStatus("Live control: waiting for your right hand.");
+
+  liveServoLastCommand = "";
+  liveServoTimer = setInterval(sendLiveServoCommand, 100);
+  leapSource = new EventSource("/leap/events");
+
+  leapSource.addEventListener("frame", event => {
+    if (!liveTracking || epoch !== motionEpoch) return;
+
+    let frame;
+
+    try {
+      frame = JSON.parse(event.data);
+    } catch {
+      return;
+    }
+
+    const invalid =
+      !frame.tracked ||
+      frame.hand !== "right" ||
+      !frame.curl ||
+      !Number.isFinite(frame.receivedAt) ||
+      Date.now() - frame.receivedAt > 750;
+
+    if (invalid) {
+      trackingMissing(
+        "No right hand detected",
+        "Show your right hand above the sensor"
+      );
+      return;
+    }
+
+    lastLeapFrameAt = Date.now();
+    liveServoFrame = normalizeHand(frame.curl);
+
+    updateVisual(liveServoFrame);
+    handView.setTracked(frame);
+
+    trackingLabel(
+      "Live · Leap Motion",
+      "Fixed model · tracked finger angles and hand rotation",
+      true
+    );
+
+    captureFrame(liveServoFrame);
+  });
+
+  leapSource.onerror = () => {
+    if (liveTracking && epoch === motionEpoch) {
+      trackingMissing(
+        "Tracking connection lost",
+        "Reconnecting to the dashboard"
+      );
+    }
+  };
+
+  liveWatchdog = setInterval(() => {
+    if (!lastLeapFrameAt || Date.now() - lastLeapFrameAt > 750) {
+      trackingMissing(
+        "Waiting for Leap Motion",
+        "No current right-hand tracking data"
+      );
+    }
+  }, 250);
+}
+
+async function sendLiveServoCommand() {
+  if (
+    !liveTracking ||
+    !liveServoFrame ||
+    liveServoBusy ||
+    Date.now() - lastLeapFrameAt > 750
+  ) {
+    return;
+  }
+
+  const hand = { ...liveServoFrame };
+  const key = JSON.stringify(hand);
+  const epoch = motionEpoch;
+
+  if (key === liveServoLastCommand) return;
+
+  liveServoBusy = true;
+
+  try {
+    const result = await api("/hand", hand);
+
+    if (!liveTracking || epoch !== motionEpoch) return;
+
+    liveServoLastCommand = key;
+
+    setStatus(
+      (result.preview ? "Live preview: " : "Live command sent: ") +
+      result.command
+    );
+  } catch (error) {
+    if (liveTracking && epoch === motionEpoch) {
+      setStatus("Live control error: " + error.message);
+    }
+  } finally {
+    liveServoBusy = false;
+  }
+}
+
+function manualSliderChange() {
+  const hand = Object.fromEntries(
+    fingers.map(name => [
+      name,
+      Number($(name + "Slider").value)
+    ])
+  );
+
+  stopPlayback();
+  stopLiveMode();
+  sendHand(hand);
+}
+
+function offMode() {
+  manualMode();
+  isRecording = false;
+  $("recordButton").classList.remove("active");
+  sendHand(emptyHand());
+}
+
+function startRecording() {
+  currentRecording = [];
+  recordingStartTime = Date.now();
+  isRecording = true;
+
+  $("recordButton").classList.add("active");
+
+  captureFrame(currentHand);
+  setStatus("Recording started.");
+}
+
+function stopRecording() {
+  isRecording = false;
+  $("recordButton").classList.remove("active");
+
+  setStatus(
+    "Recording stopped. Frames: " + currentRecording.length
+  );
+}
+
+async function saveRecording() {
+  const name = $("recordingName").value.trim();
+
+  if (!name) {
+    alert("Give the recording a name first.");
+    return;
+  }
+
+  if (!currentRecording.length) {
+    alert("No recording to save.");
+    return;
+  }
+
+  isRecording = false;
+  $("recordButton").classList.remove("active");
+
+  try {
+    const result = await api("/recordings", {
+      name,
+      frames: currentRecording.slice()
+    });
+
+    $("recordingName").value = "";
+    currentRecording = [];
+
+    await loadRecordings();
+    setStatus("Recording saved: " + result.fileName);
+  } catch (error) {
+    setStatus("Save error: " + error.message);
+  }
+}
+
+async function loadRecordings() {
+  const loadId = ++recordingsLoadId;
+
+  try {
+    const result = await api("/recordings");
+
+    if (loadId !== recordingsLoadId) return;
+
+    $("recordingsList").replaceChildren();
+
+    if (!result.recordings.length) {
+      $("recordingsList").innerHTML = "<p>No recordings yet.</p>";
+      return;
+    }
+
+    for (const recording of result.recordings) {
+      const row = document.createElement("div");
+      row.className = "recording-item";
+
+      const title = document.createElement("strong");
+      title.textContent = recording.name;
+
+      const info = document.createElement("p");
+      info.textContent = recording.frameCount + " frames";
+
+      const play = document.createElement("button");
+
+      const playing =
+        isPlaybackRunning &&
+        activePlaybackFileName === recording.fileName;
+
+      play.textContent = playing ? "Stop" : "Play";
+      play.classList.toggle("danger", playing);
+
+      play.onclick = () => {
+        if (playing) {
+          stopPlayback();
+          setStatus("Playback stopped.");
+        } else {
+          playRecording(recording.fileName);
+        }
+      };
+
+      const remove = document.createElement("button");
+      remove.textContent = "Delete";
+      remove.onclick = () => deleteRecording(recording.fileName);
+
+      row.append(title, info, play, remove);
+      $("recordingsList").append(row);
+    }
+  } catch (error) {
+    if (loadId === recordingsLoadId) {
+      $("recordingsList").innerHTML =
+        "<p>Error loading recordings.</p>";
+    }
+  }
+}
+
+async function playRecording(fileName) {
+  manualMode();
+  isRecording = false;
+  $("recordButton").classList.remove("active");
+
+  const epoch = motionEpoch;
+
+  try {
+    const { recording } = await api(
+      "/recordings/" + encodeURIComponent(fileName)
+    );
+
+    if (epoch !== motionEpoch) return;
+
+    isPlaybackRunning = true;
+    activePlaybackFileName = fileName;
+
+    loadRecordings();
+    setStatus("Playing: " + recording.name);
+
+    let index = 0;
+
+    const step = () => {
+      if (epoch !== motionEpoch || !isPlaybackRunning) return;
+
+      if (index >= recording.frames.length) {
+        stopPlayback();
+        setStatus("Playback finished.");
+        return;
+      }
+
+      const frame = recording.frames[index++];
+      sendHand(frame.hand);
+
+      const delay = index < recording.frames.length
+        ? Math.max(20, recording.frames[index].time - frame.time)
+        : 100;
+
+      playbackTimer = setTimeout(step, delay);
+    };
+
+    step();
+  } catch (error) {
+    if (epoch === motionEpoch) {
+      setStatus("Playback error: " + error.message);
+    }
+  }
+}
+
+async function deleteRecording(fileName) {
+  if (!confirm("Delete this recording file?")) return;
+
+  if (activePlaybackFileName === fileName) stopPlayback();
+
+  try {
+    await api(
+      "/recordings/" + encodeURIComponent(fileName),
+      undefined,
+      "DELETE"
+    );
+
+    await loadRecordings();
+    setStatus("Recording deleted.");
+  } catch (error) {
+    setStatus("Delete error: " + error.message);
+  }
+}
+
+function smoothToHand(
+  target,
+  duration = 1000,
+  stopOtherModes = true
+) {
+  if (stopOtherModes) manualMode();
+
+  target = normalizeHand(target);
+
+  const epoch = motionEpoch;
+  const start = { ...currentHand };
+  const started = performance.now();
+
+  return new Promise(resolve => {
+    const step = () => {
+      if (epoch !== motionEpoch || liveTracking) {
+        resolve(false);
+        return;
+      }
+
+      const progress = Math.min(
+        (performance.now() - started) / duration,
+        1
+      );
+
+      sendHand(
+        Object.fromEntries(
+          fingers.map(name => [
+            name,
+            Math.round(
+              start[name] +
+              (target[name] - start[name]) * progress
+            )
+          ])
+        )
+      );
+
+      if (progress < 1) setTimeout(step, 50);
+      else resolve(true);
+    };
+
+    step();
+  });
+}
+
+const gestures = {
+  open: [0, 0, 0, 0, 0],
+  fist: [100, 100, 100, 100, 100],
+  point: [100, 0, 100, 100, 100],
+  pinch: [100, 100, 0, 0, 0]
+};
+
+const handFromValues = values =>
+  Object.fromEntries(fingers.map((name, i) => [name, values[i]]));
+
+function playGesture(name) {
+  return smoothToHand(handFromValues(gestures[name]));
+}
+
+async function playDemoWave() {
+  manualMode();
+
+  const sequence = [
+    [0, 0, 0, 0, 0],
+    [20, 100, 0, 0, 0],
+    [20, 0, 100, 0, 0],
+    [20, 0, 0, 100, 0],
+    [20, 0, 0, 0, 100],
+    [0, 0, 0, 0, 0]
+  ];
+
+  for (const values of sequence) {
+    if (!await smoothToHand(handFromValues(values), 700, false)) {
+      return;
+    }
+  }
+
+  setStatus("Demo wave finished.");
+}
+
+async function playDemoGrasp() {
+  manualMode();
+
+  const sequence = [
+    [[0, 0, 0, 0, 0], 800],
+    [[80, 100, 100, 100, 100], 1200],
+    [[0, 0, 0, 0, 0], 1000]
+  ];
+
+  for (const [values, duration] of sequence) {
+    if (!await smoothToHand(handFromValues(values), duration, false)) {
+      return;
+    }
+  }
+
+  setStatus("Demo grasp finished.");
+}
+
+window.addEventListener("beforeunload", () => {
+  clearInterval(liveServoTimer);
+  clearInterval(liveWatchdog);
+  clearTimeout(playbackTimer);
+  leapSource?.close();
+  handView.destroy?.();
+});
+
+setHandView(false);
+updateVisual(currentHand);
+loadRecordings();
+</script>
+<script src="/dashboard-tools.js"></script>
+</body>
+</html>
