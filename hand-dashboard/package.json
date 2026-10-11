@@ -1,19 +1,36 @@
 {
   "name": "hand-dashboard",
+  "productName": "Robotic Hand Dashboard",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Leap Motion and Arduino robotic hand dashboard",
+  "main": "desktop/main.js",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
+    "start": "electron-forge start",
+    "start:web": "node server.js",
+    "setup": "node scripts/setup.js",
+    "build:leap": "node scripts/build-leap.js",
+    "package": "npm run build:leap && electron-forge package --arch=x64",
+    "make": "npm run build:leap && electron-forge make --arch=x64"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Maria Sentona",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
     "@serialport/parser-readline": "^13.0.0",
+    "electron-squirrel-startup": "^1.0.1",
     "express": "^4.22.3",
     "serialport": "^13.0.0"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "^8.0.1",
+    "@electron-forge/maker-squirrel": "^8.0.1",
+    "@electron-forge/maker-zip": "^8.0.1",
+    "@electron-forge/plugin-auto-unpack-natives": "^8.0.1",
+    "electron": "^44.7.0"
+  },
+  "allowScripts": {
+    "@serialport/bindings-cpp@13.0.0": true,
+    "electron-winstaller@5.4.4": true
   }
 }

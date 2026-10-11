@@ -12,22 +12,26 @@ const app = express();
 app.use(express.json({ limit: "10mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
-const PORT_NAME = process.env.ARDUINO_PORT || "COM5";
+let PORT_NAME = process.env.ARDUINO_PORT || "COM5";
 const BAUD_RATE = 115200;
-const RECORDINGS_DIR = path.join(__dirname, "recordings");
 
-fs.mkdirSync(RECORDINGS_DIR, { recursive: true });
+let RECORDINGS_DIR = path.join(__dirname, "recordings");
 
 const controller = new SerialController();
-const preview = process.env.NO_ARDUINO === "1";
 
+let preview = process.env.NO_ARDUINO === "1";
 let arduino = null;
 let readyTimer = null;
 let probeTimer = null;
 let serialError = "";
 
+let server = null;
+let stopping = false;
+let switchQueue = Promise.resolve();
+let trackerExecutable = "";
+
 function connectArduino() {
-  if (preview || arduino?.isOpen || arduino?.opening) return;
+  if (stopping || preview || arduino?.isOpen || arduino?.opening) return;
 
   const { SerialPort } = require("serialport");
   const { ReadlineParser } = require("@serialport/parser-readline");
@@ -56,6 +60,8 @@ function connectArduino() {
   });
 
   current.on("open", () => {
+    if (arduino !== current || stopping) return;
+
     console.log("Connected to Arduino on", PORT_NAME);
 
     readyTimer = setTimeout(() => {
@@ -69,7 +75,7 @@ function connectArduino() {
         }
 
         current.write("PING\n", error => {
-          if (error) {
+          if (error && arduino === current) {
             serialError = error.message;
             controller.reset(error.message);
           }
@@ -98,14 +104,62 @@ function connectArduino() {
   });
 
   current.open(error => {
-    if (error) {
+    if (error && arduino === current) {
       serialError = error.message;
       controller.reset(error.message);
     }
   });
 }
 
-if (!preview) connectArduino();
+function disconnectArduino() {
+  clearTimeout(readyTimer);
+  clearInterval(probeTimer);
+
+  const current = arduino;
+
+  arduino = null;
+  controller.port = null;
+  controller.reset("Arduino disconnected.");
+
+  if (!current) return Promise.resolve();
+
+  return new Promise(resolve => {
+    const close = () => {
+      if (current.isOpen) current.close(() => resolve());
+      else resolve();
+    };
+
+    if (current.opening) {
+      current.once("open", close);
+      current.once("error", () => resolve());
+    } else {
+      close();
+    }
+  });
+}
+
+function setConnection(options = {}) {
+  const task = switchQueue.then(async () => {
+    if (stopping) throw new Error("Dashboard is closing.");
+
+    await disconnectArduino();
+
+    if (stopping) return;
+
+    PORT_NAME = options.port || PORT_NAME;
+    preview = options.preview === true;
+    serialError = "";
+
+    connectArduino();
+  });
+
+  switchQueue = task.catch(() => {});
+  return task;
+}
+
+function getConnection() {
+  return { port: PORT_NAME, preview };
+}
 
 function clamp(value) {
   const number = Number(value);
@@ -190,10 +244,7 @@ app.post("/hand", async (req, res) => {
   }
 
   try {
-    const command = await controller.move(
-      values,
-      Math.round(wrist)
-    );
+    const command = await controller.move(values, Math.round(wrist));
 
     res.json({
       ok: true,
@@ -209,12 +260,16 @@ app.post("/hand", async (req, res) => {
   }
 });
 
-app.post("/arduino/reconnect", (req, res) => {
-  connectArduino();
-  res.json({ ok: true, preview });
+app.post("/arduino/reconnect", async (req, res) => {
+  try {
+    await setConnection(getConnection());
+    res.json({ ok: true, preview });
+  } catch (error) {
+    res.status(503).json({ ok: false, error: error.message });
+  }
 });
 
-// Receiving tracking data alone does not send servo commands.
+// Tracking frames alone do not send servo commands.
 const clients = new Set();
 let latest = { tracked: false, receivedAt: 0 };
 let tracker = null;
@@ -228,8 +283,7 @@ function receiveFrame(raw) {
     receivedAt: Date.now()
   };
 
-  const data =
-    `event: frame\ndata: ${JSON.stringify(latest)}\n\n`;
+  const data = `event: frame\ndata: ${JSON.stringify(latest)}\n\n`;
 
   for (const response of clients) {
     if (response.writableLength > 65536) {
@@ -257,9 +311,7 @@ app.get("/leap/events", (req, res) => {
     ? latest
     : { tracked: false, receivedAt: 0 };
 
-  res.write(
-    `event: frame\ndata: ${JSON.stringify(frame)}\n\n`
-  );
+  res.write(`event: frame\ndata: ${JSON.stringify(frame)}\n\n`);
 
   const heartbeat = setInterval(() => {
     res.write(": keepalive\n\n");
@@ -284,9 +336,7 @@ app.post("/leap/frame", (req, res) => {
 
 app.get("/leap/status", (req, res) => {
   res.json({
-    tracked:
-      latest.tracked &&
-      Date.now() - latest.receivedAt < 750,
+    tracked: latest.tracked && Date.now() - latest.receivedAt < 750,
     bridgeRunning: Boolean(tracker),
     receivedAt: latest.receivedAt
   });
@@ -324,35 +374,14 @@ app.get("/status", (req, res) => {
 
 function startTracker() {
   const candidates = [
+    trackerExecutable,
     process.env.LEAP_TRACKER_EXE,
-
-    path.join(
-      __dirname,
-      "leap-bridge",
-      "build",
-      "Debug",
-      "DashboardTracking.exe"
-    ),
-
-    path.join(
-      __dirname,
-      "leap-bridge",
-      "build",
-      "Release",
-      "DashboardTracking.exe"
-    ),
-
-    path.join(
-      __dirname,
-      "leap-bridge",
-      "build",
-      "DashboardTracking.exe"
-    )
+    path.join(__dirname, "leap-bridge", "build", "Debug", "DashboardTracking.exe"),
+    path.join(__dirname, "leap-bridge", "build", "Release", "DashboardTracking.exe"),
+    path.join(__dirname, "leap-bridge", "build", "DashboardTracking.exe")
   ].filter(Boolean);
 
-  const executable = candidates.find(candidate =>
-    fs.existsSync(candidate)
-  );
+  const executable = candidates.find(candidate => fs.existsSync(candidate));
 
   if (!executable) {
     console.log(
@@ -422,8 +451,7 @@ app.post("/recordings", (req, res) => {
     frames
   };
 
-  const fileName =
-    `${Date.now()}-${savefilename(name)}.json`;
+  const fileName = `${Date.now()}-${savefilename(name)}.json`;
 
   fs.writeFileSync(
     getRecordingPath(fileName),
@@ -456,9 +484,7 @@ app.get("/recordings", (req, res) => {
           fileName,
           name: data.name || fileName,
           createdAt: data.createdAt || "",
-          frameCount: Array.isArray(data.frames)
-            ? data.frames.length
-            : 0
+          frameCount: Array.isArray(data.frames) ? data.frames.length : 0
         };
       } catch {
         return null;
@@ -483,9 +509,7 @@ app.get("/recordings/:fileName", (req, res) => {
   try {
     res.json({
       ok: true,
-      recording: JSON.parse(
-        fs.readFileSync(filePath, "utf8")
-      )
+      recording: JSON.parse(fs.readFileSync(filePath, "utf8"))
     });
   } catch {
     res.status(500).json({
@@ -509,35 +533,93 @@ app.delete("/recordings/:fileName", (req, res) => {
   res.json({ ok: true });
 });
 
+async function startServer(options = {}) {
+  if (server) throw new Error("Dashboard is already running.");
+
+  stopping = false;
+  PORT_NAME = options.arduinoPort || PORT_NAME;
+  preview = options.preview ?? preview;
+  RECORDINGS_DIR = options.recordingsDir || RECORDINGS_DIR;
+  trackerExecutable = options.trackerExecutable || "";
+
+  fs.mkdirSync(RECORDINGS_DIR, { recursive: true });
+
+  const port = options.port ?? Number(process.env.PORT || 3000);
+
+  const listening = await new Promise((resolve, reject) => {
+    const instance = app.listen(port, "127.0.0.1");
+
+    const onError = error => {
+      instance.removeListener("listening", onListening);
+      reject(error);
+    };
+
+    const onListening = () => {
+      instance.removeListener("error", onError);
+      resolve(instance);
+    };
+
+    instance.once("error", onError);
+    instance.once("listening", onListening);
+  });
+
+  server = listening;
+
+  const url = `http://127.0.0.1:${server.address().port}`;
+  console.log("Dashboard running at", url);
+
+  connectArduino();
+  startTracker();
+
+  return { url };
+}
+
+async function stopServer() {
+  stopping = true;
+
+  const disconnect = disconnectArduino();
+
+  if (tracker) tracker.kill();
+
+  for (const client of clients) client.end();
+  clients.clear();
+
+  const current = server;
+  server = null;
+
+  const close = current ? new Promise(resolve => {
+    current.close(resolve);
+    current.closeIdleConnections?.();
+  }) : Promise.resolve();
+
+  await Promise.all([disconnect, close, switchQueue]);
+}
+
 if (require.main === module) {
-  const server = app.listen(
-    Number(process.env.PORT || 3000),
-    "127.0.0.1",
-    () => {
-      console.log(
-        `Dashboard running at http://localhost:${server.address().port}`
-      );
+  startServer().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+  });
 
-      startTracker();
-    }
-  );
+  let closing = false;
 
-  function shutdown() {
-    clearTimeout(readyTimer);
-    clearInterval(probeTimer);
+  const shutdown = () => {
+    if (closing) return;
+    closing = true;
 
-    controller.reset("Server stopped.");
-
-    if (tracker) tracker.kill();
-    for (const client of clients) client.end();
-    if (arduino?.isOpen) arduino.close();
-
-    server.close(() => process.exit(0));
-    setTimeout(() => process.exit(0), 1500).unref();
-  }
+    stopServer().finally(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  };
 
   process.on("SIGINT", shutdown);
   process.on("SIGTERM", shutdown);
 }
 
-module.exports = { app, receiveFrame };
+module.exports = {
+  app,
+  receiveFrame,
+  startServer,
+  stopServer,
+  setConnection,
+  getConnection
+};

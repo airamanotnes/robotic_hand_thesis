@@ -2,6 +2,7 @@
 node_modules/
 
 # Generated build files
+leap-runtime/
 build/
 out/
 .vs/
