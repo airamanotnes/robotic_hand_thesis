@@ -1,165 +1,148 @@
-// Load after the existing main script in public/index.html.
+// Load after the main script in index.html.
 (() => {
-  "use strict";
+  'use strict';
 
-  if (document.getElementById("dashboardToolsNav")) {
-    console.warn("Dashboard tools are already loaded.");
-    return;
-  }
+  if (document.getElementById('dashboardToolsNav')) return;
 
-  const style = document.createElement("style");
+  const names = ['thumb', 'index', 'middle', 'ring', 'pinky'];
+
+  const style = document.createElement('style');
 
   style.textContent = `
     .connection-strip {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
     }
 
     .connection-pill {
-      border: 1px solid #385067;
-      border-radius: 18px;
-      padding: 5px 9px;
-      color: #b0c5d5;
-      font-size: 10px;
-      white-space: nowrap;
+      border:1px solid #385067;
+      border-radius:18px;
+      padding:5px 9px;
+      color:#b0c5d5;
+      font-size:10px;
+      white-space:nowrap;
     }
 
     .connection-pill[data-state="good"] {
-      color: #a4ead9;
-      border-color: #2b6c62;
-      background: #123730;
+      color:#a4ead9;
+      border-color:#2b6c62;
+      background:#123730;
     }
 
     .connection-pill[data-state="bad"] {
-      color: #ffc4c8;
-      border-color: #693842;
-      background: #32232b;
+      color:#ffc4c8;
+      border-color:#693842;
+      background:#32232b;
     }
 
     .connection-pill[data-state="waiting"] {
-      color: #e8d5a2;
-      border-color: #5b5035;
+      color:#e8d5a2;
+      border-color:#5b5035;
     }
 
     .sidebar-tabs {
-      display: flex;
-      gap: 4px;
-      flex: none;
+      display:flex;
+      gap:4px;
+      flex:none;
     }
 
     .sidebar-tabs button {
-      flex: 1;
-      font-size: 11px;
-      padding: 8px 5px;
+      flex:1;
+      font-size:11px;
+      padding:8px 5px;
     }
 
     .motion-controls {
-      flex: 1;
-      min-height: 0;
+      flex:1;
+      min-height:0;
     }
 
     .wrist-control {
-      margin-top: 15px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
+      margin-top:15px;
+      padding-top:12px;
+      border-top:1px solid var(--line);
     }
 
     .wrist-control input {
-      height: 22px;
-      margin: 8px 0;
+      height:22px;
+      margin:8px 0;
     }
 
     .wrist-actions {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
     }
 
     .wrist-actions span {
-      font-size: 10px;
-      color: var(--muted);
-      line-height: 1.5;
+      font-size:10px;
+      color:var(--muted);
     }
 
     .wrist-actions button {
-      padding: 5px 8px;
-      font-size: 10px;
+      padding:5px 8px;
+      font-size:10px;
     }
 
     .connection-detail {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+      margin-top:14px;
+      padding-top:12px;
+      border-top:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .connection-detail span,
+    .connection-detail button {
+      font-size:11px;
     }
 
     .connection-detail span {
-      font-size: 11px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
-
-    .connection-detail button {
-      font-size: 11px;
-      align-self: flex-start;
+      color:var(--muted);
     }
 
     button:disabled,
     input:disabled {
-      opacity: .45;
-      cursor: not-allowed;
+      opacity:.45;
+      cursor:not-allowed;
     }
 
-    @media (max-width: 900px) {
+    @media(max-width:900px) {
       .motion-sidebar {
-        display: flex;
+        display:flex;
       }
 
       .connection-strip {
-        max-width: 50%;
+        max-width:50%;
       }
 
       header {
-        height: auto;
-        min-height: 74px;
-        gap: 8px;
+        height:auto;
+        min-height:74px;
+        gap:8px;
       }
     }
 
-    @media (max-width: 540px) {
+    @media(max-width:540px) {
       header {
-        flex-wrap: wrap;
-        padding-block: 12px;
+        flex-wrap:wrap;
+        padding-block:12px;
       }
 
       .connection-strip {
-        max-width: 100%;
-        justify-content: flex-start;
-      }
-    }
-
-    @media (max-height: 650px) and (min-width: 901px) {
-      .wrist-control {
-        margin-top: 8px;
-        padding-top: 8px;
-      }
-
-      .connection-detail {
-        margin-top: 8px;
-        padding-top: 8px;
-        gap: 6px;
+        max-width:100%;
+        justify-content:flex-start;
       }
     }
   `;
 
   document.head.append(style);
 
-  document.querySelector(".motion-tag").outerHTML = `
+  document.querySelector('.motion-tag').outerHTML = `
     <div class="connection-strip" aria-label="Connections">
       <span id="serverConnection" class="connection-pill">
         Dashboard · checking
@@ -170,37 +153,33 @@
       </span>
 
       <span id="leapConnection" class="connection-pill">
-        Leap · checking
+        Leap feed · checking
       </span>
     </div>
   `;
 
-  const sidebar = document.querySelector(".motion-sidebar");
+  document.querySelector('.motion-sidebar')
+    .insertAdjacentHTML('afterbegin', `
+      <nav id="dashboardToolsNav" class="sidebar-tabs">
+        <button
+          id="controlsTab"
+          class="active"
+          onclick="showTools('controls')"
+        >Control</button>
 
-  sidebar.insertAdjacentHTML("afterbegin", `
-    <nav
-      id="dashboardToolsNav"
-      class="sidebar-tabs"
-      aria-label="Dashboard tools"
-    >
-      <button
-        id="controlsTab"
-        class="active"
-        onclick="showTools('controls')"
-      >Control</button>
+        <button
+          id="recordingsTab"
+          onclick="showTools('recordings')"
+        >Recordings</button>
+      </nav>
+    `);
 
-      <button
-        id="recordingsTab"
-        onclick="showTools('recordings')"
-      >Recordings</button>
-    </nav>
-  `);
+  document.querySelector('.motion-controls').id = 'controlsPanel';
+  document.querySelector('.motion-recordings').id = 'recordingsPanel';
 
-  document.querySelector(".motion-controls").id = "controlsPanel";
-  document.querySelector(".motion-recordings").id = "recordingsPanel";
-  $("recordingsPanel").hidden = true;
+  $('recordingsPanel').hidden = true;
 
-  $("valuesBox").insertAdjacentHTML("beforebegin", `
+  $('valuesBox').insertAdjacentHTML('beforebegin', `
     <div class="wrist-control">
       <div class="slider-row">
         <label for="wristSlider">Wrist rotation</label>
@@ -241,19 +220,106 @@
   `);
 
   let currentWrist = 90;
+
   let controlSuspension = 0;
   let queuedCommand = null;
   let commandBusy = false;
+
   let connectionState = null;
-  let statusPoll = null;
   let pollingStatus = false;
 
-  // Clear the previously saved personal tracking calibration.
-  try {
-    localStorage.removeItem("hand-motion-calibration-v1");
-  } catch {}
+  // Keep -1 if you previously reversed the wrist.
+  const WRIST_DIRECTION = 1;
 
-  // Preserve the existing hand geometry and materials.
+  let previousRoll = null;
+  let unwrappedRoll = 0;
+  let filteredWrist = null;
+  let wristTime = 0;
+
+  let lastPacketAt = 0;
+  let streamStartedAt = 0;
+
+  let notice = null;
+  let shownNotice = null;
+  let noticeKey = '';
+  let noticeTimer = null;
+
+  function resetWrist() {
+    previousRoll = null;
+    unwrappedRoll = 0;
+    filteredWrist = null;
+    wristTime = 0;
+  }
+
+  function updateLiveWrist(raw) {
+    const a = connectionState?.arduino;
+
+    if (
+      !Number.isFinite(raw) ||
+      Math.abs(raw) > 180 ||
+      !(a?.preview || (a?.ready && a.enabled?.[5]))
+    ) {
+      return false;
+    }
+
+    const min = a.wristMin;
+    const max = a.wristMax;
+
+    if (
+      !Number.isFinite(min) ||
+      !Number.isFinite(max) ||
+      min > 90 ||
+      max < 90 ||
+      min >= max
+    ) {
+      return false;
+    }
+
+    if (previousRoll === null) {
+      unwrappedRoll = raw;
+    } else {
+      let delta = raw - previousRoll;
+
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+
+      unwrappedRoll += delta;
+    }
+
+    previousRoll = raw;
+
+    const amount = Math.max(
+      -1,
+      Math.min(1, WRIST_DIRECTION * unwrappedRoll / 90)
+    );
+
+    const target = 90 + amount * (
+      amount >= 0 ? max - 90 : 90 - min
+    );
+
+    const now = performance.now();
+
+    if (
+      filteredWrist === null ||
+      now - wristTime > 750
+    ) {
+      filteredWrist = target;
+    } else {
+      const alpha =
+        1 - Math.exp(-Math.max(0, now - wristTime) / 35);
+
+      filteredWrist += alpha * (target - filteredWrist);
+    }
+
+    wristTime = now;
+
+    setWristValue(
+      Math.max(min, Math.min(max, filteredWrist))
+    );
+
+    return true;
+  }
+
   const renderCurl = handView.setCurl.bind(handView);
   const renderTracked = handView.setTracked.bind(handView);
   const baseRotation = handView.hand?.rotation.y || 0;
@@ -281,32 +347,99 @@
     }
   };
 
-  const baseStopLive = stopLiveMode;
+  // One function updates both tracking labels together.
+  function publishNotice() {
+    if (!liveTracking || !notice) return;
 
-  stopLiveMode = function () {
+    shownNotice = notice;
+
+    trackingLabel(
+      notice.title,
+      notice.detail,
+      notice.active
+    );
+
+    setStatus(
+      notice.active
+        ? 'Live control active.'
+        : notice.title + ' · ' + notice.detail
+    );
+  }
+
+  function liveNotice(
+    title,
+    detail,
+    active = false,
+    immediate = false
+  ) {
+    const key = JSON.stringify([title, detail, active]);
+
+    if (key === noticeKey) return;
+
+    noticeKey = key;
+    notice = { title, detail, active };
+
+    clearTimeout(noticeTimer);
+
+    // Recognize a returning hand immediately.
+    // Delay other text changes to prevent rapid flickering.
+    if (
+      immediate ||
+      (active && !shownNotice?.active)
+    ) {
+      publishNotice();
+    } else {
+      noticeTimer = setTimeout(publishNotice, 500);
+    }
+  }
+
+  function pauseCommands() {
+    if (liveServoFrame || queuedCommand) {
+      controlSuspension++;
+    }
+
     queuedCommand = null;
-    controlSuspension++;
-    baseStopLive();
-  };
-
-  const baseMissing = trackingMissing;
+    liveServoFrame = null;
+    lastLeapFrameAt = 0;
+    liveServoLastCommand = '';
+  }
 
   trackingMissing = function (text, detail) {
+    // Commands stop immediately; only the displayed text is delayed.
+    pauseCommands();
+    liveNotice(text, detail);
+  };
+
+  const baseStop = stopLiveMode;
+
+  stopLiveMode = function () {
+    clearTimeout(noticeTimer);
+
+    notice = null;
+    shownNotice = null;
+    noticeKey = '';
+
     queuedCommand = null;
     controlSuspension++;
-    baseMissing(text, detail);
+
+    lastPacketAt = 0;
+
+    resetWrist();
+    window.LeapFingerCalibration?.reset();
+
+    baseStop();
   };
 
   captureFrame = function (hand) {
-    if (isRecording) {
-      currentRecording.push({
-        time: Date.now() - recordingStartTime,
-        hand: {
-          ...hand,
-          wrist: currentWrist
-        }
-      });
-    }
+    if (!isRecording) return;
+
+    currentRecording.push({
+      time: Date.now() - recordingStartTime,
+      hand: {
+        ...hand,
+        wrist: currentWrist
+      }
+    });
   };
 
   const baseApi = api;
@@ -315,18 +448,17 @@
     const result = await baseApi(url, ...args);
 
     if (
-      url.startsWith("/recordings/") &&
+      url.startsWith('/recordings/') &&
       result.recording?.frames
     ) {
-      result.recording.frames = result.recording.frames.map(
-        frame => ({
-          ...frame,
+      result.recording.frames =
+        result.recording.frames.map(f => ({
+          ...f,
           hand: {
-            ...frame.hand,
-            wrist: frame.wrist ?? frame.hand?.wrist ?? 90
+            ...f.hand,
+            wrist: f.wrist ?? f.hand?.wrist ?? 90
           }
-        })
-      );
+        }));
     }
 
     return result;
@@ -339,64 +471,74 @@
 
     updateVisual(hand);
     captureFrame(currentHand);
-    queueServoCommand(currentHand);
+    queueCommand(currentHand);
   };
 
-  function queueServoCommand(hand) {
+  function queueCommand(hand) {
     queuedCommand = {
       hand: { ...hand },
       wrist: currentWrist,
-      suspension: controlSuspension
+      suspension: controlSuspension,
+      live: liveTracking,
+      receivedAt: lastLeapFrameAt
     };
 
-    flushServoCommand();
+    flushCommand();
   }
 
-  async function flushServoCommand() {
+  async function flushCommand() {
     if (commandBusy || !queuedCommand) return;
 
     const entry = queuedCommand;
     queuedCommand = null;
 
-    if (entry.suspension !== controlSuspension) return;
+    if (
+      entry.suspension !== controlSuspension ||
+      (
+        entry.live &&
+        (
+          !liveTracking ||
+          Date.now() - entry.receivedAt > 750
+        )
+      )
+    ) {
+      return;
+    }
 
     commandBusy = true;
 
     try {
-      const result = await api("/hand", {
+      const result = await api('/hand', {
         ...entry.hand,
         wrist: entry.wrist
       });
 
       if (entry.suspension !== controlSuspension) return;
 
-      if (result.acknowledged) {
-        $("commandFeedback").textContent =
-          "Arduino accepted target · " +
-          new Date().toLocaleTimeString();
+      $('commandFeedback').textContent =
+        result.acknowledged
+          ? 'Arduino accepted target · ' +
+            new Date().toLocaleTimeString()
+          : 'Preview only · no physical movement.';
 
+      if (result.acknowledged && !liveTracking) {
         setStatus(
-          "Arduino accepted finger targets · wrist " +
-          entry.wrist + "°."
+          'Arduino accepted targets · wrist ' +
+          entry.wrist + '°.'
         );
-      } else {
-        $("commandFeedback").textContent =
-          "Preview only · Arduino receives no commands.";
-
-        setStatus("Preview only · no physical movement.");
       }
     } catch (error) {
       if (entry.suspension === controlSuspension) {
-        liveServoLastCommand = "";
+        liveServoLastCommand = '';
 
-        $("commandFeedback").textContent = error.message;
-        setStatus("Control error: " + error.message);
+        $('commandFeedback').textContent = error.message;
+        setStatus('Control error: ' + error.message);
       }
     } finally {
       commandBusy = false;
 
       if (queuedCommand) {
-        flushServoCommand();
+        flushCommand();
       }
     }
   }
@@ -406,23 +548,26 @@
     stopLiveMode();
 
     liveTracking = true;
+
     const epoch = motionEpoch;
+    streamStartedAt = Date.now();
 
-    $("liveButton").classList.add("active");
-    $("manualButton").classList.remove("active");
+    $('liveButton').classList.add('active');
+    $('manualButton').classList.remove('active');
 
-    trackingMissing(
-      "Waiting for Leap Motion",
-      "Show your right hand above the sensor"
+    liveNotice(
+      'Waiting for right hand',
+      'Show your RIGHT hand above Leap Motion.',
+      false,
+      true
     );
 
-    setStatus("Live control: waiting for your right hand.");
+    liveServoTimer =
+      setInterval(sendLiveServoCommand, 33);
 
-    liveServoLastCommand = "";
-    liveServoTimer = setInterval(sendLiveServoCommand, 100);
-    leapSource = new EventSource("/leap/events");
+    leapSource = new EventSource('/leap/events');
 
-    leapSource.addEventListener("frame", event => {
+    leapSource.addEventListener('frame', event => {
       if (!liveTracking || epoch !== motionEpoch) return;
 
       let frame;
@@ -433,32 +578,90 @@
         return;
       }
 
+      if (!frame || typeof frame !== 'object') return;
+
+      // Stream activity and valid control measurements have
+      // separate timestamps.
+      lastPacketAt = Date.now();
+
       if (
-        !frame.tracked ||
-        frame.hand !== "right" ||
-        !frame.curl ||
-        !Number.isFinite(frame.receivedAt) ||
-        Date.now() - frame.receivedAt > 750
+        frame.tracked !== true ||
+        frame.hand !== 'right'
       ) {
         trackingMissing(
-          "No right hand detected",
-          "Show your right hand above the sensor"
+          'Waiting for right hand',
+          'No right hand detected. Servo targets are held.'
         );
 
         return;
       }
 
-      lastLeapFrameAt = Date.now();
+      const age = Date.now() - frame.receivedAt;
 
-      // Use the bridge's default finger percentages directly.
-      liveServoFrame = normalizeHand(frame.curl);
+      if (
+        !Number.isFinite(age) ||
+        age < -1000 ||
+        age > 750
+      ) {
+        trackingMissing(
+          'Tracking delayed',
+          'Waiting for a fresh measurement. Servo targets are held.'
+        );
 
-      updateVisual(liveServoFrame);
+        return;
+      }
+
+      // Display the detected hand even when control is
+      // temporarily blocked by missing measurements.
       handView.setTracked(frame);
 
-      trackingLabel(
-        "Live · Leap Motion",
-        "Fixed model · tracked finger angles and hand rotation",
+      const calibration = window.LeapFingerCalibration;
+      const hand = calibration?.apply(frame.curl, frame);
+
+      const usable = hand
+        ? names.filter(n => Number.isFinite(hand[n]))
+        : [];
+
+      if (!usable.length) {
+        trackingMissing(
+          'Hand detected · control paused',
+          calibration?.status() ||
+            'Calibration script has not loaded.'
+        );
+
+        return;
+      }
+
+      // Preserve the last FINAL target of any unavailable finger.
+      const next = { ...currentHand };
+
+      for (const n of usable) {
+        next[n] = hand[n];
+      }
+
+      liveServoFrame = normalizeHand(next);
+
+      lastLeapFrameAt = Math.min(
+        Date.now(),
+        frame.receivedAt
+      );
+
+      const wristTracked =
+        updateLiveWrist(frame.wristRoll);
+
+      updateVisual(liveServoFrame);
+
+      const held =
+        names.filter(n => !usable.includes(n));
+
+      liveNotice(
+        'Live · right hand detected',
+        held.length
+          ? 'Holding ' + held.join(', ') +
+            '; other fingers remain active.'
+          : wristTracked
+            ? 'Live fingers and wrist rotation.'
+            : 'Live fingers · wrist held.',
         true
       );
 
@@ -466,25 +669,39 @@
     });
 
     leapSource.onerror = () => {
-      if (liveTracking && epoch === motionEpoch) {
+      if (
+        liveTracking &&
+        epoch === motionEpoch
+      ) {
         trackingMissing(
-          "Tracking connection lost",
-          "Reconnecting to the dashboard"
+          'Tracking connection interrupted',
+          'Reconnecting. Servo targets are held.'
         );
       }
     };
 
     liveWatchdog = setInterval(() => {
+      if (!liveTracking || epoch !== motionEpoch) return;
+
       if (
-        !lastLeapFrameAt ||
+        lastLeapFrameAt &&
         Date.now() - lastLeapFrameAt > 750
       ) {
+        pauseCommands();
+      }
+
+      // Fresh "no hand" or calibration-error frames retain
+      // their specific message.
+      if (
+        Date.now() -
+        (lastPacketAt || streamStartedAt) > 1000
+      ) {
         trackingMissing(
-          "Waiting for Leap Motion",
-          "No current right-hand tracking data"
+          'No tracking data',
+          'Check the Ultraleap service and sensor connection.'
         );
       }
-    }, 250);
+    }, 100);
   };
 
   sendLiveServoCommand = function () {
@@ -496,8 +713,10 @@
       return;
     }
 
-    const hand = { ...liveServoFrame };
-    const key = JSON.stringify([hand, currentWrist]);
+    const key = JSON.stringify([
+      liveServoFrame,
+      currentWrist
+    ]);
 
     if (
       key === liveServoLastCommand &&
@@ -510,138 +729,149 @@
     }
 
     liveServoLastCommand = key;
-    queueServoCommand(hand);
+    queueCommand(liveServoFrame);
   };
 
   function showTools(name) {
-    for (const tab of ["controls", "recordings"]) {
-      $(tab + "Panel").hidden = tab !== name;
-      $(tab + "Tab").classList.toggle("active", tab === name);
+    for (const tab of ['controls', 'recordings']) {
+      $(tab + 'Panel').hidden = tab !== name;
+
+      $(tab + 'Tab').classList.toggle(
+        'active',
+        tab === name
+      );
     }
   }
 
-  function connectionBadge(id, text, state) {
+  function badge(id, text, state) {
     $(id).textContent = text;
     $(id).dataset.state = state;
   }
 
   async function pollConnections() {
     if (pollingStatus) return;
+
     pollingStatus = true;
 
     try {
-      const response = await fetch("/status", {
+      const response = await fetch('/status', {
         signal: AbortSignal.timeout(2200),
-        cache: "no-store"
+        cache: 'no-store'
       });
 
       if (!response.ok) {
-        throw new Error("Status unavailable");
+        throw new Error('Status unavailable');
       }
 
       const data = await response.json();
 
-      if (!data.ok || !data.arduino || !data.leap) {
-        throw new Error(
-          "Update server.js to enable connection status."
-        );
+      if (
+        !data.ok ||
+        !data.arduino ||
+        !data.leap
+      ) {
+        throw new Error('Status unavailable');
       }
 
-      const wasReady = connectionState?.arduino?.ready;
-      connectionState = data;
+      const wasReady =
+        connectionState?.arduino?.ready;
 
-      connectionBadge(
-        "serverConnection",
-        "Dashboard · online",
-        "good"
-      );
+      connectionState = data;
 
       const a = data.arduino;
       const l = data.leap;
 
-      connectionBadge(
-        "arduinoConnection",
+      badge(
+        'serverConnection',
+        'Dashboard · online',
+        'good'
+      );
+
+      badge(
+        'arduinoConnection',
         a.preview
-          ? "Arduino · preview only"
+          ? 'Arduino · preview only'
           : a.ready
-            ? "Arduino · responding"
+            ? 'Arduino · responding'
             : a.connected
-              ? "Arduino · not responding"
-              : "Arduino · disconnected",
-        a.preview ? "waiting" : a.ready ? "good" : "bad"
+              ? 'Arduino · not responding'
+              : 'Arduino · disconnected',
+        a.preview
+          ? 'waiting'
+          : a.ready
+            ? 'good'
+            : 'bad'
       );
 
-      connectionBadge(
-        "leapConnection",
-        l.tracked
-          ? "Leap · right hand tracked"
-          : l.framesFresh
-            ? "Leap · no right hand"
-            : l.bridgeRunning
-              ? "Leap · waiting for frames"
-              : "Leap · no tracking feed",
-        l.tracked ? "good" : "waiting"
+      // This badge reports the data feed.
+      // Hand presence is shown beside the digital hand.
+      badge(
+        'leapConnection',
+        l.framesFresh
+          ? 'Leap feed · online'
+          : l.bridgeRunning
+            ? 'Leap feed · waiting for data'
+            : 'Leap feed · stopped',
+        l.framesFresh ? 'good' : 'waiting'
       );
 
-      const wristAvailable =
-        a.preview || (a.ready && a.enabled[5] === true);
+      const available =
+        a.preview ||
+        (a.ready && a.enabled?.[5] === true);
 
-      $("wristSlider").disabled =
-        $("centerWrist").disabled = !wristAvailable;
+      $('wristSlider').disabled =
+        $('centerWrist').disabled = !available;
 
-      $("wristSlider").min = a.wristMin;
-      $("wristSlider").max = a.wristMax;
+      $('wristSlider').min = a.wristMin;
+      $('wristSlider').max = a.wristMax;
 
-      if (!wristAvailable) {
+      if (!available) {
         setWristValue(90);
       }
 
-      $("wristNote").textContent = a.preview
-        ? "Preview only · 60–120°"
-        : wristAvailable
-          ? "Manual wrist · stays at this angle during Leap tracking"
-          : a.ready
-            ? "Wrist disabled in Arduino sketch"
-            : "Waiting for Arduino firmware";
+      $('wristNote').textContent = available
+        ? `${a.wristMin}–${a.wristMax}° · slider switches to manual`
+        : a.ready
+          ? 'Wrist disabled in Arduino sketch'
+          : 'Waiting for Arduino';
 
       if (!a.ready && !a.preview) {
         queuedCommand = null;
       }
 
       if (!wasReady && a.ready) {
-        liveServoLastCommand = "";
+        liveServoLastCommand = '';
       }
 
       if (a.error) {
-        $("commandFeedback").textContent = a.error;
+        $('commandFeedback').textContent = a.error;
       }
     } catch {
       connectionState = null;
       queuedCommand = null;
 
-      connectionBadge(
-        "serverConnection",
-        "Dashboard · offline / update needed",
-        "bad"
+      badge(
+        'serverConnection',
+        'Dashboard · offline',
+        'bad'
       );
 
-      connectionBadge(
-        "arduinoConnection",
-        "Arduino · unknown",
-        "waiting"
+      badge(
+        'arduinoConnection',
+        'Arduino · unknown',
+        'waiting'
       );
 
-      connectionBadge(
-        "leapConnection",
-        "Leap · unknown",
-        "waiting"
+      badge(
+        'leapConnection',
+        'Leap feed · unknown',
+        'waiting'
       );
 
-      $("wristSlider").disabled =
-        $("centerWrist").disabled = true;
+      $('wristSlider').disabled =
+        $('centerWrist').disabled = true;
 
-      $("wristNote").textContent =
-        "Start the updated server.js";
+      $('wristNote').textContent = 'Waiting for server';
     } finally {
       pollingStatus = false;
     }
@@ -650,13 +880,11 @@
   async function reconnectArduino() {
     queuedCommand = null;
     controlSuspension++;
+    liveServoLastCommand = '';
 
     try {
-      await api("/arduino/reconnect", {});
-
-      setStatus(
-        "Checking Arduino. Close Serial Monitor and other serial programs."
-      );
+      await api('/arduino/reconnect', {});
+      setStatus('Checking Arduino connection.');
     } catch (error) {
       setStatus(error.message);
     }
@@ -668,52 +896,54 @@
     const a = connectionState?.arduino;
 
     const enabled =
-      a?.preview || (a?.ready && a.enabled[5]);
+      a?.preview ||
+      (a?.ready && a.enabled?.[5]);
 
-    currentWrist = enabled
-      ? Math.max(
-          a.wristMin,
-          Math.min(a.wristMax, Math.round(value))
-        )
-      : 90;
+    currentWrist =
+      enabled && Number.isFinite(value)
+        ? Math.max(
+            a.wristMin,
+            Math.min(a.wristMax, Math.round(value))
+          )
+        : 90;
 
-    $("wristSlider").value = currentWrist;
-    $("wristValue").textContent = currentWrist + "°";
+    $('wristSlider').value = currentWrist;
+    $('wristValue').textContent = currentWrist + '°';
 
     handView.setManualWrist?.(currentWrist);
   }
 
   function wristSliderChange() {
-    if ($("wristSlider").disabled) return;
+    if ($('wristSlider').disabled) return;
 
-    // Adjusting the wrist preserves live finger tracking.
-    if (!liveTracking) {
-      stopPlayback();
-    }
+    const value = Number($('wristSlider').value);
 
-    setWristValue(Number($("wristSlider").value));
+    manualMode();
+    setWristValue(value);
+
     captureFrame(currentHand);
-    queueServoCommand(currentHand);
+    queueCommand(currentHand);
   }
 
   function centerWrist() {
-    if ($("centerWrist").disabled) return;
-
-    $("wristSlider").value = 90;
+    $('wristSlider').value = 90;
     wristSliderChange();
   }
 
   Object.assign(window, {
     showTools,
+    reconnectArduino,
     wristSliderChange,
-    centerWrist,
-    reconnectArduino
-  });
-
-  window.addEventListener("beforeunload", () => {
-    clearInterval(statusPoll);
+    centerWrist
   });
 
   pollConnections();
-  statusPoll = setInterval(pollConnections, 1000);
+
+  const statusPoll =
+    setInterval(pollConnections, 1000);
+
+  window.addEventListener('beforeunload', () => {
+    clearInterval(statusPoll);
+    clearTimeout(noticeTimer);
+  });
 })();

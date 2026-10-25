@@ -20,17 +20,133 @@ static float between(const LEAP_BONE *a,const LEAP_BONE *b) {
   if(dot< -1) dot=-1;
   return acosf(dot)*57.2957795f;
 }
-static int curl_estimate(const LEAP_DIGIT *digit,int thumb) {
-  float bend=0;
-  for(int j=thumb?1:0;j<3;j++) bend+=between(&digit->bones[j],&digit->bones[j+1]);
- 
-  float maximum=thumb?140.0f:220.0f;
-  int value=(int)(bend/maximum*100.0f+.5f);
-  return value<0?0:(value>100?100:value);
+// 1.0 = original sensitivity.
+// 1.3 = 30% stronger response to finger bending.
+static const float FINGER_SENSITIVITY = 1.3f;
+static float bend_degrees(
+  const LEAP_DIGIT *digit,
+  int thumb
+) {
+  float bend = 0;
+
+  for (int j = thumb ? 1 : 0; j < 3; j++) {
+    bend += between(
+      &digit->bones[j],
+      &digit->bones[j + 1]
+    );
+  }
+
+  return bend;
+}
+
+static int curl_estimate(
+  const LEAP_DIGIT *digit,
+  int thumb
+) {
+  float maximum = thumb ? 140.0f : 220.0f;
+
+  int value = (int)(
+    bend_degrees(digit, thumb) /
+    maximum *
+    100.0f *
+    FINGER_SENSITIVITY +
+    0.5f
+  );
+
+  return value < 0 ? 0 : (value > 100 ? 100 : value);
+}
+
+/* Estimate roll around the forearm relative to sensor-down.
+   A nearly vertical forearm makes this reference ambiguous. */
+static int wrist_roll(const LEAP_HAND *hand, float *degrees) {
+  float ax = hand->arm.next_joint.x - hand->arm.prev_joint.x;
+  float ay = hand->arm.next_joint.y - hand->arm.prev_joint.y;
+  float az = hand->arm.next_joint.z - hand->arm.prev_joint.z;
+
+  float nx = hand->palm.normal.x;
+  float ny = hand->palm.normal.y;
+  float nz = hand->palm.normal.z;
+
+  if (
+    !isfinite(ax) || !isfinite(ay) || !isfinite(az) ||
+    !isfinite(nx) || !isfinite(ny) || !isfinite(nz)
+  ) {
+    return 0;
+  }
+
+  float length = sqrtf(ax * ax + ay * ay + az * az);
+
+  if (length < 0.001f) return 0;
+
+  ax /= length;
+  ay /= length;
+  az /= length;
+
+  // Project sensor-down onto the plane perpendicular to the forearm.
+  float rx = ay * ax;
+  float ry = -1.0f + ay * ay;
+  float rz = ay * az;
+
+  float reference_length = sqrtf(rx * rx + ry * ry + rz * rz);
+
+  if (reference_length < 0.2f) return 0;
+
+  rx /= reference_length;
+  ry /= reference_length;
+  rz /= reference_length;
+
+  // Project the palm normal onto the same plane.
+  float projection = nx * ax + ny * ay + nz * az;
+
+  nx -= projection * ax;
+  ny -= projection * ay;
+  nz -= projection * az;
+
+  length = sqrtf(nx * nx + ny * ny + nz * nz);
+
+  if (length < 0.001f) return 0;
+
+  nx /= length;
+  ny /= length;
+  nz /= length;
+
+  float cx = ry * nz - rz * ny;
+  float cy = rz * nx - rx * nz;
+  float cz = rx * ny - ry * nx;
+
+  float sine = ax * cx + ay * cy + az * cz;
+  float cosine = rx * nx + ry * ny + rz * nz;
+
+  *degrees = atan2f(sine, cosine) * 57.2957795f;
+
+  return isfinite(*degrees);
 }
 static void hand_json(const LEAP_HAND *hand) {
   printf("{\"tracked\":true,\"hand\":\"right\",\"palm\":");vector_json(hand->palm.position);
   printf(",\"wrist\":");vector_json(hand->arm.next_joint);
+    float roll = 0;
+
+  printf(",\"wristRoll\":");
+
+  if (wrist_roll(hand, &roll)) {
+    printf("%.3f", roll);
+  } else {
+    printf("null");
+  }
+    printf(
+    ",\"calibrationModel\":\"bend-degrees-v1\",\"bend\":{"
+  );
+
+  for (int i = 0; i < 5; i++) {
+    printf(
+      "%s\"%s\":%.4f",
+      i ? "," : "",
+      names[i],
+      bend_degrees(&hand->digits[i], i == 0)
+    );
+  }
+
+  printf("}");
   printf(",\"curl\":{");
   for(int i=0;i<5;i++) printf("%s\"%s\":%d",i?",":"",names[i],curl_estimate(&hand->digits[i],i==0));
   printf("},\"fingers\":[");

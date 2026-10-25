@@ -1516,7 +1516,7 @@ function startLiveMode() {
   setStatus("Live control: waiting for your right hand.");
 
   liveServoLastCommand = "";
-  liveServoTimer = setInterval(sendLiveServoCommand, 100);
+  liveServoTimer = setInterval(sendLiveServoCommand, 33);
   leapSource = new EventSource("/leap/events");
 
   leapSource.addEventListener("frame", event => {
@@ -1546,8 +1546,9 @@ function startLiveMode() {
     }
 
     lastLeapFrameAt = Date.now();
-    liveServoFrame = normalizeHand(frame.curl);
-
+ liveServoFrame = normalizeHand(
+  window.LeapFingerCalibration.apply(frame.curl)
+);
     updateVisual(liveServoFrame);
     handView.setTracked(frame);
 
@@ -1926,5 +1927,8 @@ updateVisual(currentHand);
 loadRecordings();
 </script>
 <script src="/dashboard-tools.js"></script>
+<script src="/calibration-math.js"></script>
+<script src="/leap-calibration.js"></script>
+<script src="/finger-estimates.js"></script>
 </body>
 </html>

@@ -6,10 +6,12 @@ const readline = require("readline");
 
 const { sanitizeFrame } = require("./tracking-frame");
 const { SerialController } = require("./serial-controller");
+const calibrations = require("./calibration-store");
 
 const app = express();
 
 app.use(express.json({ limit: "10mb" }));
+app.use("/calibrations", calibrations.router);
 app.use(express.static(path.join(__dirname, "public")));
 
 let PORT_NAME = process.env.ARDUINO_PORT || "COM5";
@@ -543,7 +545,13 @@ async function startServer(options = {}) {
   trackerExecutable = options.trackerExecutable || "";
 
   fs.mkdirSync(RECORDINGS_DIR, { recursive: true });
-
+calibrations.init(
+  options.calibrationsDir ||
+  path.join(
+    path.dirname(RECORDINGS_DIR),
+    "calibrations"
+  )
+);
   const port = options.port ?? Number(process.env.PORT || 3000);
 
   const listening = await new Promise((resolve, reject) => {
