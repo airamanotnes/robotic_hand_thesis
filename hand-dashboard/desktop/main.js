@@ -19,7 +19,9 @@ if (require("electron-squirrel-startup")) {
 } else if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.setAppUserModelId("com.mariasentona.robotichand");
+  app.setAppUserModelId(
+  "com.squirrel.robotic_hand_dashboard.RoboticHandDashboard"
+);
 
   app.on("second-instance", () => {
     if (window) {
@@ -133,7 +135,9 @@ async function refreshMenu() {
           click: () => changeConnection(backend.getConnection())
         }
       ]
-    },
+    },    ...(!app.isPackaged && process.env.HAND_EXPERIMENTS === "1"
+      ? [require("./experiment-menu")(() => window)] : []),
+
 
     {
       label: "Files",
@@ -173,7 +177,7 @@ async function start() {
   recordingsDir = path.join(dataDir, "recordings");
   logFile = path.join(dataDir, "dashboard.log");
 
-  // The log resets each launch; recordings and settings remain.
+ 
   fs.writeFileSync(
     logFile,
     `Started ${new Date().toISOString()}\n`
@@ -191,7 +195,7 @@ async function start() {
           `${new Date().toISOString()} ${level}: ${args.map(String).join(" ")}\n`
         );
       } catch {
-        // Logging must not interrupt control.
+        
       }
     };
   }
@@ -205,7 +209,7 @@ async function start() {
   const firstLaunch = !fs.existsSync(recordingsDir);
   fs.mkdirSync(recordingsDir, { recursive: true });
 
-  // Import existing project recordings on the first development launch.
+  
   if (firstLaunch && !app.isPackaged) {
     const source = path.join(__dirname, "..", "recordings");
 
@@ -240,6 +244,8 @@ async function start() {
       );
 
   const { url } = await backend.startServer({
+    // HAND_EXPERIMENTS_INTEGRATION
+    experiments: !app.isPackaged && process.env.HAND_EXPERIMENTS === "1",
     port: 0,
     arduinoPort: typeof settings.port === "string"
       ? settings.port
@@ -251,19 +257,27 @@ async function start() {
 
   await refreshMenu();
 
-  window = new BrowserWindow({
-    title: "Robotic Hand Dashboard",
-    width: 1440,
-    height: 900,
-    backgroundColor: "#07111e",
-    show: false,
+window = new BrowserWindow({
+  title: "Robotic Hand Dashboard",
 
-    webPreferences: {
-      nodeIntegration: false,
-      contextIsolation: true,
-      sandbox: true
-    }
-  });
+  icon: path.join(
+    __dirname,
+    "..",
+    "assets",
+    "robotic-hand.ico"
+  ),
+
+  width: 1440,
+  height: 900,
+  backgroundColor: "#07111e",
+  show: false,
+
+  webPreferences: {
+    nodeIntegration: false,
+    contextIsolation: true,
+    sandbox: true
+  }
+});
 
   window.webContents.setWindowOpenHandler(() => ({
     action: "deny"

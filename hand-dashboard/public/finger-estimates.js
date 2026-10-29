@@ -1,4 +1,4 @@
-// Apply endpoint tolerance only to live measurements,
+// Apply endpoint tolerance only to live measurements
 // after calibration.
 (() => {
   'use strict';
@@ -34,7 +34,7 @@
     for (const name of Object.keys(limits)) {
       const value = values[name];
 
-      // dashboard-tools.js holds this finger's last final target.
+      // dashboard-tools.js holds this finger's last final target
       if (!Number.isFinite(value)) {
         result[name] = null;
         continue;

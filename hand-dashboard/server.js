@@ -19,6 +19,13 @@ const BAUD_RATE = 115200;
 
 let RECORDINGS_DIR = path.join(__dirname, "recordings");
 
+// HAND_EXPERIMENTS_INTEGRATION
+let experimentRouter = null;
+app.use("/experiments", (req, res, next) => {
+  if (!experimentRouter) return res.status(404).json({ ok: false, error: "Experiment mode is disabled." });
+  return experimentRouter(req, res, next);
+});
+
 const controller = new SerialController();
 
 let preview = process.env.NO_ARDUINO === "1";
@@ -271,7 +278,7 @@ app.post("/arduino/reconnect", async (req, res) => {
   }
 });
 
-// Tracking frames alone do not send servo commands.
+
 const clients = new Set();
 let latest = { tracked: false, receivedAt: 0 };
 let tracker = null;
@@ -542,6 +549,9 @@ async function startServer(options = {}) {
   PORT_NAME = options.arduinoPort || PORT_NAME;
   preview = options.preview ?? preview;
   RECORDINGS_DIR = options.recordingsDir || RECORDINGS_DIR;
+  experimentRouter = options.experiments === true
+    ? require("./experiment-store")(() => path.join(path.dirname(RECORDINGS_DIR), "experiments"))
+    : null;
   trackerExecutable = options.trackerExecutable || "";
 
   fs.mkdirSync(RECORDINGS_DIR, { recursive: true });

@@ -56,8 +56,7 @@ static int curl_estimate(
   return value < 0 ? 0 : (value > 100 ? 100 : value);
 }
 
-/* Estimate roll around the forearm relative to sensor-down.
-   A nearly vertical forearm makes this reference ambiguous. */
+/* Estimate roll around the forearm relative to sensor-down.*/
 static int wrist_roll(const LEAP_HAND *hand, float *degrees) {
   float ax = hand->arm.next_joint.x - hand->arm.prev_joint.x;
   float ay = hand->arm.next_joint.y - hand->arm.prev_joint.y;

@@ -602,7 +602,7 @@ const clamp = value =>
 const normalizeHand = hand =>
   Object.fromEntries(fingers.map(name => [name, clamp(hand?.[name])]));
 
-// Generate repeated controls once.
+
 for (const name of fingers) {
   const title = name[0].toUpperCase() + name.slice(1);
 
@@ -649,7 +649,7 @@ function configureHandView(view) {
     }))
   });
 
-  // Capture the original model as the permanent reference.
+  
   base.setCurl.call(view, {});
 
   const rest = clone(view.target);
@@ -739,7 +739,7 @@ function configureHandView(view) {
     directions: targetState.directions.map(f => f.map(d => d.clone()))
   };
 
-  // Reconstruct poses with the original fixed lengths and widths.
+  
   const poseFromState = state => ({
     palm: V(model.palm).applyQuaternion(state.rotation).toArray(),
     wrist: V(model.wrist).applyQuaternion(state.rotation).toArray(),
@@ -779,7 +779,7 @@ function configureHandView(view) {
     Math.sin(bend)
   );
 
-  // Cumulative joint angles for a fully closed fist.
+  
   for (let finger = 1; finger < 5; finger++) {
     state.directions[finger] = [1, 2, 3].map((joint, segment) => {
       const open = direction(model.fingers[finger], joint);
@@ -793,7 +793,7 @@ function configureHandView(view) {
     });
   }
 
-  // Thumb crosses the palm and bends inward.
+  
   state.directions[0] = [1, 2, 3].map((joint, segment) => {
     const open = direction(model.fingers[0], joint);
     const heading = Math.atan2(open.x, open.y)
@@ -805,7 +805,7 @@ function configureHandView(view) {
     );
   });
 
-  // Recognize a pinch when thumb/index close and other fingers stay open.
+
   const pinch = Math.min(curls[0], curls[1])
     * (1 - Math.max(curls[2], curls[3], curls[4]));
 
@@ -819,7 +819,7 @@ function configureHandView(view) {
       contact.addScaledVector(d, lengths[1][segment]);
     });
 
-    // Thumb approaches the shared contact from the opposite direction.
+   
     const thumbTipDirection = indexDirections[2].clone().negate();
     const thumbBase = V(model.fingers[0].points[1]);
 
@@ -831,7 +831,7 @@ function configureHandView(view) {
     const first = lengths[0][0];
     const second = lengths[0][1];
 
-    // Solve the thumb joints without changing any bone lengths.
+    
     if (
       distance > Math.abs(first - second) + .0001 &&
       distance < first + second - .0001
@@ -900,7 +900,7 @@ function configureHandView(view) {
     );
   };
 
-  // Preserve the original reference meshes.
+ 
   view.palm.children[0].geometry = view.palm.children[1].geometry;
 
   for (const part of view.parts.flat()) {
@@ -918,7 +918,7 @@ function configureHandView(view) {
     dot.visible = true;
   }
 
-  // Use the renderer's existing Three.js classes.
+  
   const Group = view.palm.constructor;
   const Line = view.lines.constructor;
   const Geometry = view.lines.geometry.constructor;
@@ -972,7 +972,7 @@ function configureHandView(view) {
     return object;
   };
 
-  // Blue palm rings with a pale green center.
+  
   for (const radius of [29, 23, 7]) {
     const circle = ring(radius, radius);
     circle.position.set(0, -2, 7);
@@ -992,7 +992,7 @@ function configureHandView(view) {
     guides.add(cuff);
   }
 
-  // Soft blue fingertip halos with bright white centers.
+  
   const glowCanvas = document.createElement("canvas");
   glowCanvas.width = glowCanvas.height = 128;
 
@@ -1041,7 +1041,7 @@ function configureHandView(view) {
     })
   );
 
-  // Bright 3D bone tubes rather than thin screen-space lines.
+ 
   const Cylinder = view.palm.children[4].geometry.constructor;
   const boneGeometry = new Cylinder(.60, .60, 1, 10);
   const auraGeometry = new Cylinder(1.3, 1.3, 1, 10);
@@ -1081,7 +1081,7 @@ function configureHandView(view) {
 
   const axisY = new Vector(0, 1, 0);
 
-  // One reference frame keeps the size consistent between both views.
+  
   let framingPoints = [];
 
   const fitViewport = () => {
@@ -1119,7 +1119,7 @@ function configureHandView(view) {
     view.camera.position.add(shift);
     view.controls.target.add(shift);
 
-    // Leave breathing room around the hand and Glow halos.
+   
     view.camera.zoom = Math.min(
       (view.camera.right - view.camera.left) * .76 / (maxX - minX),
       (view.camera.top - view.camera.bottom) * .76 / (maxY - minY),
@@ -1137,7 +1137,7 @@ function configureHandView(view) {
     view.xray = glowMode;
     view.skeleton.visible = true;
 
-    // Explicitly restore transparency on every view change.
+    
     const shell = view.shellMaterial;
 
     shell.color.setHex(0x7aceed);
@@ -1184,7 +1184,7 @@ function configureHandView(view) {
       glowMode ? 0xe3faff : 0x78f0f5
     );
 
-    // Glow uses the brighter tube skeleton.
+   
     view.lines.material.opacity = glowMode ? 0 : .40;
 
     for (const dot of view.jointDots) {
@@ -1230,7 +1230,7 @@ function configureHandView(view) {
     glowTexture.dispose();
   };
 
-  // Smooth directions and rotations without changing bone dimensions.
+  
   let lastDraw = performance.now();
 
   view.updateMeshes = () => {
@@ -1296,7 +1296,7 @@ function configureHandView(view) {
 
   framingPoints = model.fingers.flatMap(f => f.points.map(V));
 
-  // Include wrist guides when calculating the common camera framing.
+ 
   for (const guide of guides.children) {
     const position = guide.geometry.attributes.position;
 
@@ -1320,7 +1320,7 @@ function configureHandView(view) {
   view.controls.maxZoom = 1.8;
   view.resetView();
 
-  // Animate the fixed rig directly.
+
   cancelAnimationFrame(view.animationId);
 
   let lastRender = 0;
@@ -1352,7 +1352,7 @@ function setHandView(glow) {
   }
 }
 
-// Dashboard state.
+// Dashboard state
 let currentHand = emptyHand();
 
 let liveTracking = false;

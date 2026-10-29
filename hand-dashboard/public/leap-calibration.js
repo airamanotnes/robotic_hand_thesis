@@ -47,7 +47,7 @@
   let sensor =
     'Show your right hand above Leap Motion.';
 
-  // Measure each finger independently.
+ 
   function getBends(frame) {
     const result = {};
 
@@ -98,7 +98,7 @@
       let bend = 0;
       let valid = true;
 
-      // Leap's thumb metacarpal can have zero length.
+     
       for (
         let j = name === 'thumb' ? 1 : 0;
         j < 3;
@@ -134,6 +134,11 @@
   }
 
   window.LeapFingerCalibration = {
+    
+    getState() {
+      return { ready: loaded && !storageError, busy: busy || !!run,
+        profile: active ? JSON.parse(JSON.stringify(active)) : null, error: storageError };
+    },
     apply(curl, frame) {
       inputError = '';
 
@@ -171,7 +176,7 @@
           active.fingers[name]
         );
 
-        // Each finger has independent filter timing.
+        
         const input = Object.fromEntries(
           names.map(n => [n, mapped])
         );
@@ -413,7 +418,7 @@
     el('save').disabled ||=
       !loaded ||
       !!storageError ||
-      !names.every(n => m.validFinger(draft[n]));
+      !names.every(n => m.validFinger(draft[n], n));
 
     el('cancel').hidden = !run;
     el('results').hidden = !attempted;
@@ -426,13 +431,13 @@
         ? 'Capturing…'
         : failures[n] ||
           (
-            m.validFinger(draft[n])
+            m.validFinger(draft[n], n)
               ? 'Ready'
               : 'Not captured'
           );
 
       el('retry-' + n).hidden =
-        !attempted || m.validFinger(draft[n]);
+        !attempted || m.validFinger(draft[n], n);
 
       el('retry-' + n).disabled =
         busy || !!run || !loaded || !!storageError;
@@ -591,7 +596,8 @@
     for (const n of run.groups[run.group]) {
       try {
         draft[n] = m.fit(
-          run.captures.map(s => s[n])
+          run.captures.map(s => s[n]),
+          n
         );
       } catch {
         failures[n] =
@@ -610,7 +616,7 @@
       cancel('Capture complete.');
 
       message(
-        names.every(n => m.validFinger(draft[n]))
+        names.every(n => m.validFinger(draft[n], n))
           ? 'Enter a profile name, then click Save and use.'
           : 'Click Retry beside any finger that needs another capture.'
       );
@@ -690,7 +696,7 @@
     }
 
     for (const n of group) {
-      // A finger already captured for this pose stays captured.
+     
       if (run.stats[n]) continue;
 
       const samples = run.samples[n];
@@ -702,8 +708,7 @@
         samples.shift();
       }
 
-      // Short interruptions retain actual collected samples.
-      // Long gaps discard the unfinished sample window.
+     
       if (
         now - (run.sampleTimes[n] || 0) > 750
       ) {
@@ -713,7 +718,7 @@
       if (
         now - (run.sampleTimes[n] || 0) <= 250
       ) {
-        const stats = m.stable(samples);
+        const stats = m.stable(samples, n);
 
         if (stats) {
           run.stats[n] = stats;
@@ -737,7 +742,7 @@
       accept({ ...run.stats });
     } else if (now >= run.until) {
       // Keep successful fingers. Missing captures will make
-      // only the affected fingers require a retry.
+      // only the affected fingers require a retry
       accept(
         Object.fromEntries(
           group.map(n => [

@@ -1,4 +1,4 @@
-// Load after the main script in index.html.
+
 (() => {
   'use strict';
 
@@ -228,7 +228,7 @@
   let connectionState = null;
   let pollingStatus = false;
 
-  // Keep -1 if you previously reversed the wrist.
+ 
   const WRIST_DIRECTION = 1;
 
   let previousRoll = null;
@@ -381,8 +381,7 @@
 
     clearTimeout(noticeTimer);
 
-    // Recognize a returning hand immediately.
-    // Delay other text changes to prevent rapid flickering.
+    // Recognize a returning hand immediately
     if (
       immediate ||
       (active && !shownNotice?.active)
@@ -405,7 +404,7 @@
   }
 
   trackingMissing = function (text, detail) {
-    // Commands stop immediately; only the displayed text is delayed.
+    // Commands stop immediately
     pauseCommands();
     liveNotice(text, detail);
   };
@@ -581,7 +580,7 @@
       if (!frame || typeof frame !== 'object') return;
 
       // Stream activity and valid control measurements have
-      // separate timestamps.
+      // separate timestamps
       lastPacketAt = Date.now();
 
       if (
@@ -612,7 +611,7 @@
       }
 
       // Display the detected hand even when control is
-      // temporarily blocked by missing measurements.
+      // temporarily blocked by missing measurements
       handView.setTracked(frame);
 
       const calibration = window.LeapFingerCalibration;
@@ -632,7 +631,7 @@
         return;
       }
 
-      // Preserve the last FINAL target of any unavailable finger.
+      // Preserve the last FINAL target of any unavailable finger
       const next = { ...currentHand };
 
       for (const n of usable) {
@@ -690,8 +689,7 @@
         pauseCommands();
       }
 
-      // Fresh "no hand" or calibration-error frames retain
-      // their specific message.
+     
       if (
         Date.now() -
         (lastPacketAt || streamStartedAt) > 1000
@@ -803,8 +801,8 @@
             : 'bad'
       );
 
-      // This badge reports the data feed.
-      // Hand presence is shown beside the digital hand.
+      // This field  reports the data feed
+      // Hand presence is shown beside the digital hand
       badge(
         'leapConnection',
         l.framesFresh

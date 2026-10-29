@@ -74,8 +74,7 @@ function sanitizeFrame(raw) {
       ? raw.wristRoll
       : null;
 
-  // These fields are optional. Joint positions remain available
-  // even when the bridge does not supply raw bending values.
+
   const hasBend =
     raw.calibrationModel === 'bend-degrees-v1' &&
     names.every(n =>

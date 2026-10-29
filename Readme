@@ -1,0 +1,22 @@
+Robotic Hand Dashboard
+This project controls an InMoov robotic hand and wrist using an Arduino and a Leap Motion controller. It supports manual control, live hand tracking, calibration profiles, and recording and playback of movements.
+Installing the application
+Download the RoboticHandDashboard-Setup.exe file provided separately with the project and run it on Windows 64-bit. Open Robotic Hand Dashboard from the Windows Start menu. Node.js and development tools are not required for the installed application.
+
+For live tracking, install the Ultraleap tracking software compatible with your Leap Motion controller and check that the sensor works in the Ultraleap visualizer. Connect the Arduino through USB and select its serial port from the application's Connection menu. Close the Arduino Serial Monitor before connecting. The Arduino must have the project's HandController.ino sketch uploaded. The physical hand also requires its external servo power supply.
+Running the source code
+Install Node.js 24.x, CMake, Microsoft C++ Build Tools with a Windows SDK, and the Ultraleap LeapC SDK. Download or clone the project, open PowerShell in its main folder, and run each command separately:
+cd hand-dashboard
+npm.cmd ci
+npm.cmd run build:leap
+npm.cmd start
+The default LeapC SDK location is C:\Program Files\Ultraleap\LeapSDK. If it is installed elsewhere, set its location before building:
+$env:LEAP_SDK_ROOT = "D:\Ultraleap\LeapSDK"
+npm.cmd run build:leap
+For later launches, run npm.cmd start from the hand-dashboard folder. Rebuild the LeapC bridge when its C source changes.
+Using the application
+Use the sliders or preset buttons for manual control. For live control, calibrate your fingers, select the saved profile, and enable Live tracking while keeping your right hand visible above the sensor.
+
+The Recordings tab saves and replays sequences of finger and wrist commands. Open the saved recordings folder through Files > Open recordings folder. Calibration profiles and recordings are stored locally and are not automatically transferred to another computer.
+Building the installer
+Run npm.cmd run make from the hand-dashboard folder. The installer is generated at hand-dashboard/out/make/squirrel.windows/x64/RoboticHandDashboard-Setup.exe.

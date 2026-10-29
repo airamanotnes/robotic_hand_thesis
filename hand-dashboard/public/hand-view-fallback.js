@@ -1,4 +1,4 @@
-/* Dependency-free hand renderer. Live mode uses LeapC joints; manual mode uses a curl rig. */
+/* Dependency-free hand renderer. Live mode uses LeapC joints. manual mode uses a curl rig */
 (() => {
   const names = ['thumb', 'index', 'middle', 'ring', 'pinky'];
   const clamp = x => Math.max(0, Math.min(100, Number(x) || 0));
@@ -29,7 +29,7 @@
 
   function trackedPose(frame) {
     const origin = frame.palm;
-    // Tabletop view: Leap X is horizontal; -Z points towards the fingers; Y is depth.
+    // Tabletop view: Leap X is horizontal -Z points towards the fingers Y is depth.
     const convert = p => [p[0] - origin[0], -(p[2] - origin[2]), p[1] - origin[1]];
     return { palm: [0, 0, 0], wrist: convert(frame.wrist), fingers: frame.fingers.map(f => ({
       name: f.name, points: f.points.map(convert), widths: f.widths.slice()
@@ -107,7 +107,7 @@
       const fingers = this.pose.fingers;
       const palmPoints = fingers.flatMap(f => [f.points[0], f.points[1]]);
       const wrist = this.pose.wrist;
-      // Wrist cuff follows the real wrist direction, with a fixed short visual extension.
+      
       const side = [fingers[4].points[1][0]-fingers[1].points[1][0],
         fingers[4].points[1][1]-fingers[1].points[1][1],fingers[4].points[1][2]-fingers[1].points[1][2]];
       const sideNorm = Math.hypot(...side) || 1;
